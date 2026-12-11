@@ -3,305 +3,246 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kortų skaičiavimo treniruoklis</title>
-<meta name="claude:search" content="Interaktyvus žaidimas lietuvių kalba, mokantis skaičiuoti kortas blackjack (21) žaidime Hi-Lo metodu. Pamokos su paaiškinimais, kortų verčių treniruotė, einamojo ir tikrojo skaičiaus pratimai bei viso bato simuliacija su statymų sprendimais. Žalio stalo audinio stilius su pieštomis kortomis.">
+<title>Blackjack: kortų skaičiavimo stalas</title>
+<meta name="claude:search" content="Žaidžiamas blackjack (21) kazino stalas lietuvių kalba, kuriame mokaisi skaičiuoti kortas Hi-Lo metodu žaisdamas. Imi, stovi ar dvigubini, o mokytojas iškart pataria, ar sprendimas teisingas, rodo kortų vertes, einamąjį ir tikrąjį skaičių ir kiek statyti. Trys lygiai nuo pradedančiojo iki pro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#11603f,#08301f);--bg2:light-dark(#0d4f33,#062518);--ink:#f4f1e8;--mute:light-dark(#cfe3d6,#a9c4b3);
---red:#d7263d;--gold:#f2c14e;--card:#fffdf7;--cardink:#1b1b1b;--line:rgba(255,255,255,.18);
---good:#7ee08f;--bad:#ff8a8a}
+:root{color-scheme:light dark;--wood:light-dark(#5a2e14,#2a1408);--felt:#0f6a43;--felt2:#0a4a2f;--ink:#f6f2e6;--mute:#bfd9c8;--red:#d7263d;--gold:#f2c14e;--card:#fffdf7}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg2)}body{margin:0;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--bg) 80%,#fff 20%),var(--bg) 600px,var(--bg2));color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:8px 0 6px;font-weight:900}
-h2{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0 0 10px;font-weight:800}
-h3{font-size:19px;margin:22px 0 6px}
-p{margin:0 0 12px;max-width:68ch}
-.lead{color:var(--mute);font-size:17px}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
-nav button{flex:1 1 150px}
-button{font:600 16px Rubik,sans-serif;min-height:44px;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.22);color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--gold)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-button.on{background:var(--gold);color:#1d1600;border-color:var(--gold)}
-button.go{background:var(--red);border-color:var(--red);color:#fff}
-button:disabled{opacity:.45;cursor:default}
-input,select{font:600 18px Rubik,sans-serif;min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.28);color:var(--ink)}
-input{width:120px;text-align:center}
-section{display:none}section.show{display:block}
-.table{background:rgba(0,0,0,.18);border:2px solid var(--line);border-radius:22px;padding:20px;margin:14px 0}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.cards{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
-.card{width:64px;height:90px;background:var(--card);color:var(--cardink);border-radius:9px;box-shadow:0 4px 10px rgba(0,0,0,.35);position:relative;font-weight:800;flex:none}
+html{background:var(--wood)}
+body{margin:0;background:var(--wood);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:0 auto;padding:12px 12px 40px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font-size:clamp(24px,4.5vw,34px);line-height:1.05;margin:0;font-weight:900}
+.lv{display:flex;gap:6px;flex-wrap:wrap}
+button{font:700 16px Rubik,sans-serif;min-height:44px;padding:10px 16px;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.on{background:var(--gold);color:#221a00;border-color:var(--gold)}
+button:disabled{opacity:.4;cursor:default}
+.table{position:relative;background:radial-gradient(ellipse at 50% 30%,#178a57,var(--felt) 45%,var(--felt2));border:14px solid #3b1d0b;border-radius:28px 28px 220px 220px/28px 28px 120px 120px;box-shadow:inset 0 0 60px rgba(0,0,0,.45),0 10px 30px rgba(0,0,0,.5);padding:14px 16px 40px;min-height:480px}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.box{background:rgba(0,0,0,.3);border-radius:12px;padding:6px 12px;font-size:13px;color:var(--mute)}
+.box b{display:block;color:var(--ink);font-size:20px}
+.hud{display:flex;gap:8px;flex-wrap:wrap}
+.shoe{width:120px}.bar{height:10px;border-radius:5px;background:rgba(0,0,0,.4);overflow:hidden;margin-top:4px}.bar span{display:block;height:100%;background:var(--gold)}
+.area{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0}
+.lbl{font-size:14px;color:var(--mute);font-weight:600}
+.lbl b{color:var(--ink);font-size:18px;margin-left:4px}
+.cards{display:flex;justify-content:center;min-height:112px;padding-left:28px}
+.card{width:76px;height:106px;margin-left:-28px;background:var(--card);color:#1b1b1b;border-radius:10px;box-shadow:-2px 3px 8px rgba(0,0,0,.4);position:relative;font-weight:800;flex:none;animation:deal .3s ease-out}
 .card.red{color:var(--red)}
-.card .tl{position:absolute;top:4px;left:6px;font-size:16px;line-height:1}
-.card .tl i{display:block;font-style:normal;font-size:14px}
-.card .c{position:absolute;inset:0;display:grid;place-items:center;font-size:32px}
-.card.big{width:130px;height:182px;border-radius:14px}
-.card.big .tl{font-size:28px;top:8px;left:10px}.card.big .tl i{font-size:24px}
-.card.big .c{font-size:70px}
-.card.back{background:repeating-linear-gradient(45deg,#b3192e 0 6px,#8e1123 6px 12px);border:4px solid var(--card)}
-.card.deal{animation:deal .25s ease-out}
-@keyframes deal{from{transform:translateY(-30px) rotate(-8deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){.card.deal{animation:none}}
-.tag{display:inline-block;min-width:36px;text-align:center;font-weight:800;border-radius:8px;padding:2px 6px;font-size:14px}
-.p{background:#2f9e55;color:#fff}.z{background:#5b6b63;color:#fff}.m{background:var(--red);color:#fff}
-.mini{display:flex;flex-direction:column;align-items:center;gap:4px}
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
-.group{background:rgba(0,0,0,.2);border-radius:18px;padding:14px;border:2px solid var(--line)}
-.group .big-n{font-size:44px;font-weight:900;line-height:1}
-.group .cards .card{width:44px;height:62px}.group .card .c{font-size:22px}.group .card .tl{font-size:12px}.group .card .tl i{font-size:11px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0}
-.step{border-left:4px solid var(--gold);padding:6px 12px;background:rgba(0,0,0,.14);border-radius:0 12px 12px 0}
-.step b{display:block;font-size:18px}
-.fb{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.28);border:2px solid var(--line);display:none}
-.fb.show{display:block}.fb.ok{border-color:var(--good)}.fb.no{border-color:var(--bad)}
-.fb strong{font-size:19px}
-.ok strong{color:var(--good)}.no strong{color:var(--bad)}
-.stats{display:flex;flex-wrap:wrap;gap:18px;color:var(--mute);font-size:15px}
-.stats b{color:var(--ink);font-size:20px}
-.hud{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
-.hud div{background:rgba(0,0,0,.25);border-radius:12px;padding:8px 14px}
-.hud small{display:block;color:var(--mute);font-size:13px}
-.hud b{font-size:22px}
-.bar{height:16px;border-radius:8px;background:rgba(0,0,0,.35);overflow:hidden;margin:6px 0 2px}
-.bar span{display:block;height:100%;background:var(--gold)}
-.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:12px}
-.seat{background:rgba(0,0,0,.16);border-radius:14px;padding:10px}
-.seat h4{margin:0 0 6px;font-size:15px;color:var(--mute);font-weight:600}
-.seat .cards .card{width:50px;height:70px}.seat .card .c{font-size:25px}.seat .card .tl{font-size:13px}.seat .card .tl i{font-size:12px}
-.trail{display:flex;flex-wrap:wrap;gap:6px 4px;margin-top:10px}
-.trail .mini .card{width:44px;height:62px}.trail .card .c{font-size:22px}.trail .card .tl{font-size:12px}.trail .card .tl i{font-size:11px}
-.sum{font-size:13px;color:var(--mute)}
-.slot{min-height:200px;display:grid;place-items:center}
-.callout{background:var(--gold);color:#1d1600;border-radius:16px;padding:14px 18px;margin:16px 0;font-weight:600}
-.callout p{max-width:none;margin:0}
-.warn{border:2px dashed var(--line);border-radius:16px;padding:14px 18px;color:var(--mute);margin-top:22px}
-.betbtns button{min-width:90px}
-kbd{background:rgba(0,0,0,.35);border-radius:5px;padding:1px 6px;font:600 13px Rubik}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
-.fan{position:relative;height:220px}
-.fan .card{position:absolute;bottom:10px;left:50%;transform-origin:50% 120%}
-@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.fan{height:180px}.card.big{width:110px;height:154px}.card.big .c{font-size:58px}}
+.card .tl{position:absolute;top:5px;left:7px;font-size:19px;line-height:1}
+.card .tl i{display:block;font-style:normal;font-size:16px}
+.card .c{position:absolute;inset:0;display:grid;place-items:center;font-size:40px}
+.card.back{background:repeating-linear-gradient(45deg,#b3192e 0 7px,#8e1123 7px 14px);border:4px solid var(--card)}
+.card .t{position:absolute;bottom:-12px;left:2px;font:800 14px Rubik;border-radius:8px;padding:2px 7px;color:#fff;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.t.p{background:#25a052}.t.z{background:#5f6f67}.t.m{background:var(--red)}
+@keyframes deal{from{transform:translate(120px,-120px) rotate(20deg);opacity:0}}
+.mid{text-align:center;color:rgba(255,255,255,.5);font-weight:800;letter-spacing:.02em;font-size:14px;margin:4px 0;border-top:2px solid rgba(242,193,78,.4);border-bottom:2px solid rgba(242,193,78,.4);padding:4px}
+.spot{display:flex;align-items:center;gap:8px;justify-content:center;min-height:40px}
+.chip{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:900 15px Rubik;color:#fff;border:5px dashed rgba(255,255,255,.85);box-shadow:0 3px 6px rgba(0,0,0,.45);padding:0;min-height:0}
+.chip.s{width:40px;height:40px;font-size:12px;border-width:4px}
+.c10{background:#1e63c4}.c20{background:#2a9d4a}.c40{background:#111}.c80{background:#7b2cbf}
+.res{font:900 clamp(22px,4vw,30px) Rubik;text-align:center;min-height:36px;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0;min-height:58px}
+.ctrl .act{min-width:120px;font-size:18px;min-height:52px}
+.hit{background:#25a052;border-color:#25a052}.stand{background:var(--red);border-color:var(--red)}.dbl{background:var(--gold);border-color:var(--gold);color:#221a00}.next{background:var(--gold);color:#221a00;border-color:var(--gold)}
+.coach{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:#fffaf0;color:#2a2117;border-radius:18px;padding:14px 16px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.coach .who{width:48px;height:48px;border-radius:50%;background:var(--felt);color:#fff;display:grid;place-items:center;font:900 20px Rubik}
+.coach p{margin:0 0 6px}.coach p:last-child{margin:0}
+.coach .ok{color:#17803a;font-weight:800}.coach .no{color:#c01f33;font-weight:800}
+.coach .tip{color:#6b5a45;font-size:14px}
+.tg{display:inline-block;border-radius:6px;padding:0 6px;color:#fff;font-weight:800;font-size:14px}
+.tg.p{background:#25a052}.tg.z{background:#5f6f67}.tg.m{background:var(--red)}
+.ask{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.ask input{font:800 20px Rubik;width:100px;min-height:48px;text-align:center;border-radius:12px;border:2px solid #c9b99a;background:#fff;color:#222}
+.cheat{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:center;margin-top:12px;font-size:14px;color:var(--mute)}
+.stats{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;color:var(--mute);font-size:14px;margin-top:14px}
+.stats b{color:var(--ink)}
+@media(max-width:560px){.card{width:60px;height:84px;margin-left:-22px}.cards{min-height:90px;padding-left:22px}.card .c{font-size:30px}.card .tl{font-size:15px}.card .tl i{font-size:13px}.table{border-width:8px;padding:10px 8px 30px;border-radius:20px 20px 120px 120px/20px 20px 70px 70px}.shoe{width:90px}.table{min-height:0}.ctrl .act{min-width:0;flex:1 1 40%}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
 </style>
 </head>
 <body>
 <main>
-<div class="hero">
- <div>
-  <h1>Išmok skaičiuoti kortas</h1>
-  <p class="lead">Blackjack (21) Hi‑Lo metodas: kiekvienai kortai priskiri +1, 0 arba −1 ir seki sumą. Kai suma didelė, kaladėje liko daug didelių kortų, ir pranašumas pereina tau. Eik per skyrius iš eilės.</p>
-  <div class="stats" id="stats"></div>
+<header>
+ <h1>Blackjack: mokykis skaičiuoti</h1>
+ <div class="lv" id="lv">
+  <button data-l="1" class="on">1 · Su pagalba</button><button data-l="2">2 · Be skaičiaus</button><button data-l="3">3 · Pro</button>
  </div>
- <div class="fan" id="fan" aria-hidden="true"></div>
+</header>
+
+<div class="table">
+ <div class="top">
+  <div class="hud"><div class="box">Bankas<b id="bank"></b></div><div class="box">Statymas<b id="betv">–</b></div></div>
+  <div class="hud"><div class="box">Skaičius<b id="rc">0</b></div><div class="box">Tikrasis<b id="tc">0</b></div><div class="box shoe">Batas · <span id="dk"></span> kal.<div class="bar"><span id="sb"></span></div></div></div>
+ </div>
+ <div class="area"><div class="lbl">Dileris<b id="dt"></b></div><div class="cards" id="dc"></div></div>
+ <div class="mid">BLACKJACK MOKA 3:2 · DILERIS STOVI NUO 17</div>
+ <div class="res" id="res"></div>
+ <div class="area"><div class="cards" id="pc"></div><div class="lbl">Tu<b id="pt"></b></div><div class="spot" id="spot"></div></div>
 </div>
 
-<nav id="nav">
- <button data-s="learn" class="on">0. Kaip tai veikia</button>
- <button data-s="values">1. Kortų vertės</button>
- <button data-s="running">2. Einamasis skaičius</button>
- <button data-s="true">3. Tikrasis skaičius</button>
- <button data-s="shoe">4. Žaidimas prie stalo</button>
-</nav>
-
-<!-- LEARN -->
-<section id="learn" class="show">
- <h2>Idėja per 30 sekundžių</h2>
- <p>Blackjack žaidime kortos, kurios jau išėjo, nebegrįžta iki permaišymo. Todėl, stebėdamas kas išėjo, žinai, kas <b>liko</b>. Didelės kortos (10, J, Q, K, A) padeda žaidėjui: daugiau blackjack’ų (moka 3:2), dileris dažniau „sudega“, dvigubinimas dažniau pavyksta. Mažos kortos (2–6) padeda dileriui.</p>
- <div class="groups" id="groups"></div>
-
- <div class="callout"><p>Taisyklė paprasta: <b>pamatei mažą kortą → +1</b>, <b>pamatei didelę → −1</b>, vidutinės → 0. Kuo didesnis skaičius, tuo geriau tau, nes kaladėje liko daugiau didelių kortų.</p></div>
-
- <h3>Pavyzdys: suskaičiuok kartu</h3>
- <p>Štai 10 kortų iš eilės. Po kiekviena matai jos vertę ir bendrą sumą (tai vadinama <b>einamuoju skaičiumi</b>, angl. <i>running count</i>).</p>
- <div class="table"><div class="trail" id="example"></div>
- <div class="row" style="margin-top:12px"><button id="exNew">Kitas pavyzdys</button></div></div>
-
- <h3>Keturi žingsniai</h3>
- <div class="steps">
-  <div class="step"><b>1. Vertės</b>Akimirksniu žinok kiekvienos kortos vertę: 2–6 = +1, 7–9 = 0, 10–A = −1.</div>
-  <div class="step"><b>2. Einamasis skaičius</b>Sumuok galvoje nuo bato pradžios. Po permaišymo vėl nuo 0.</div>
-  <div class="step"><b>3. Tikrasis skaičius</b>Padalink einamąjį iš likusių kaladžių skaičiaus. +6, kai liko 6 kaladės, = tik +1. +6, kai liko 1 kaladė, = +6!</div>
-  <div class="step"><b>4. Statymas</b>Kai tikrasis skaičius ≥ +2, statyk daugiau. Kai ≤ +1, statyk minimumą.</div>
- </div>
-
- <h3>Kodėl tai veikia</h3>
- <p>Pilna kaladė turi 20 mažų (+1) ir 20 didelių (−1) kortų, todėl visą kaladę suskaičiavus gaunasi lygiai 0. Jei skaičius yra +5, vadinasi išėjo 5 mažomis kortomis daugiau nei didelėmis, o likusioje dalyje 5 didelėmis daugiau. Kazino pranašumas paprastai apie 0,5 %, o kiekvienas tikrojo skaičiaus taškas tau prideda maždaug 0,5 %. Taigi nuo maždaug +2 pranašumas jau tavo pusėje.</p>
-
- <h3>Gudrybė greičiui</h3>
- <p>Žiūrėk į kortas <b>poromis</b>: maža + didelė (pvz. 5 ir K) = 0, jas tiesiog ignoruok. Skaičiuok tik tai, kas lieka. Profesionalai taip „suvalgo“ visą stalą per sekundę.</p>
-
- <div class="row" style="margin-top:18px"><button class="go" data-goto="values">Pradėti treniruotę →</button></div>
-
- <div class="warn"><b>Svarbu žinoti.</b> Kortų skaičiavimas legalus (tai tik galvojimas), bet kazino gali paprašyti išeiti ar uždrausti žaisti blackjack. Internetiniuose kazino kortos dažniausiai maišomos po kiekvieno rato, todėl skaičiavimas ten neveikia. Net ir tobulai skaičiuojant pranašumas mažas (apie 1 %), o svyravimai dideli: galima ilgai pralošinėti. Tai įdomus matematikos ir dėmesio pratimas, o ne garantuotas būdas uždirbti.</div>
-</section>
-
-<!-- VALUES -->
-<section id="values">
- <h2>1. Kokia šios kortos vertė?</h2>
- <p>Spausk +1, 0 arba −1. Klaviatūra: <kbd>1</kbd> = +1, <kbd>2</kbd> = 0, <kbd>3</kbd> = −1. Siek, kad atsakymas būtų automatinis, be galvojimo.</p>
- <div class="table">
-  <div class="slot" id="vSlot"></div>
-  <div class="row" style="justify-content:center;margin-top:12px">
-   <button class="vb" data-v="1">+1 (2–6)</button><button class="vb" data-v="0">0 (7–9)</button><button class="vb" data-v="-1">−1 (10–A)</button>
-  </div>
-  <div class="fb" id="vFb"></div>
-  <div class="hud" id="vHud"></div>
- </div>
-</section>
-
-<!-- RUNNING -->
-<section id="running">
- <h2>2. Einamasis skaičius</h2>
- <p>Kortos rodomos po vieną. Skaičiuok galvoje ir pabaigoje įvesk sumą. Pradėk lėtai su 10 kortų, paskui didink greitį ir kiekį.</p>
- <div class="table">
-  <div class="row">
-   <label>Kortų <select id="rN"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option><option>52</option></select></label>
-   <label>Greitis <select id="rSp"><option value="1800">Lėtai</option><option value="1100" selected>Vidutiniškai</option><option value="650">Greitai</option><option value="350">Labai greitai</option></select></label>
-   <label><input type="checkbox" id="rPair" style="width:auto;min-height:auto"> Po 2 kortas</label>
-   <button class="go" id="rGo">Dalinti</button>
-  </div>
-  <div class="slot" id="rSlot"><p class="lead">Paspausk „Dalinti“.</p></div>
-  <div class="row" id="rAsk" style="display:none;justify-content:center">
-   <label>Koks einamasis skaičius? <input id="rIn" type="number" inputmode="numeric"></label><button class="go" id="rChk">Tikrinti</button>
-  </div>
-  <div class="fb" id="rFb"></div>
- </div>
-</section>
-
-<!-- TRUE -->
-<section id="true">
- <h2>3. Tikrasis skaičius</h2>
- <p>Batas turi 6 kaladės. Kad sužinotum, kiek kaladžių liko, kazino žaidėjai žvilgteli į išmestų kortų dėklą. <b>Tikrasis skaičius = einamasis ÷ likusios kaladės</b>, suapvalinta link nulio (pvz. 2,7 → 2; −1,5 → −1).</p>
- <div class="table">
-  <div class="hud"><div><small>Einamasis skaičius</small><b id="tRc"></b></div><div><small>Liko kaladžių</small><b id="tDk"></b></div></div>
-  <div><small class="sum">Išmesta (dėklas)</small><div class="bar"><span id="tBar1"></span></div><small class="sum">Dar bate</small><div class="bar"><span id="tBar2" style="background:#fff"></span></div></div>
-  <div class="row" style="margin-top:14px"><label>Tikrasis skaičius: <input id="tIn" type="number" inputmode="numeric"></label><button class="go" id="tChk">Tikrinti</button><button id="tNext">Kitas</button></div>
-  <div class="fb" id="tFb"></div>
-  <div class="hud" id="tHud"></div>
- </div>
- <h3>Kiek statyti?</h3>
- <p>Paprasta statymų skalė (vienetas = tavo minimalus statymas):</p>
- <div class="steps" id="betScale"></div>
-</section>
-
-<!-- SHOE -->
-<section id="shoe">
- <h2>4. Žaidimas prie stalo</h2>
- <p>Tikras 6 kaladžių batas. Prieš kiekvieną ratą pasirink statymą pagal tikrąjį skaičių, tada stebėk išdalintas kortas ir įvesk naują einamąjį skaičių. Jei suklysi, parodysiu teisingą ir tęsi nuo jo.</p>
- <div class="table">
-  <div class="hud"><div><small>Ratas</small><b id="sRound">0</b></div><div><small>Liko kaladžių</small><b id="sDecks">6</b></div><div><small>Teisingi skaičiai</small><b id="sOk">0/0</b></div><div><small>Teisingi statymai</small><b id="sBetOk">0/0</b></div></div>
-  <div class="bar"><span id="sBar"></span></div><small class="sum">Bato likutis. Ties 75 % batas permaišomas, skaičius vėl 0.</small>
-  <div id="sStage" style="margin-top:14px"></div>
-  <div class="fb" id="sFb"></div>
- </div>
-</section>
+<div class="ctrl" id="ctrl"></div>
+<div class="coach"><div class="who">M</div><div id="coach"></div></div>
+<div class="cheat" id="cheat"><span><span class="tg p">+1</span> 2–6</span><span><span class="tg z">0</span> 7–9</span><span><span class="tg m">−1</span> 10, J, Q, K, A</span><span>Tikrasis = skaičius ÷ likusios kaladės</span><span>Klavišai: H imti, S stovėti, D dvigubinti</span></div>
+<div class="stats" id="stats"></div>
 </main>
 
 <script>
 {
-const R=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],S=['♠','♥','♦','♣'];
-const val=r=>'23456'.includes(r)&&r.length===1?1:'789'.includes(r)&&r.length===1?0:-1;
-const fmt=n=>n>0?'+'+n:n<0?'−'+(-n):'0';
-const tagc=v=>v>0?'p':v<0?'m':'z';
-const rnd=a=>a[Math.floor(Math.random()*a.length)];
-const randCard=()=>({r:rnd(R),s:rnd(S)});
-const cardH=(c,cls='')=>{const red=c.s==='♥'||c.s==='♦';return `<div class="card ${red?'red':''} ${cls}"><div class="tl">${c.r}<i>${c.s}</i></div><div class="c">${c.s}</div></div>`};
+const R=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],S=['♠','♥','♦','♣'],DECKS=6,UNIT=10;
 const $=id=>document.getElementById(id);
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const makeShoe=n=>{const d=[];for(let k=0;k<n;k++)for(const s of S)for(const r of R)d.push({r,s});return shuffle(d)};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const val=r=>['2','3','4','5','6'].includes(r)?1:['7','8','9'].includes(r)?0:-1;
+const fmt=n=>n>0?'+'+n:n<0?'−'+(-n):'0';
+const tcls=v=>v>0?'p':v<0?'m':'z';
+const pts=c=>c.r==='A'?11:['10','J','Q','K'].includes(c.r)?10:+c.r;
+const hand=h=>{let t=0,a=0;for(const c of h){t+=pts(c);if(c.r==='A')a++}while(t>21&&a){t-=10;a--}return{t,soft:a>0}};
+const newShoe=()=>{const d=[];for(let k=0;k<DECKS;k++)for(const s of S)for(const r of R)d.push({r,s});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d};
 
-// stats
-let st={v:[0,0],r:[0,0],t:[0,0],s:[0,0],best:0};
-try{st=Object.assign(st,JSON.parse(localStorage.getItem('kc-stats')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('kc-stats',JSON.stringify(st))}catch(e){}drawStats()};
+let st={bank:1000,lv:1,n:0,play:[0,0],cnt:[0,0],bet:[0,0]};
+try{Object.assign(st,JSON.parse(localStorage.getItem('bj-count')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('bj-count',JSON.stringify(st))}catch(e){}};
+
+let shoe=newShoe(),rc=0,P=[],D=[],hole=true,bet=0,phase='bet',seen=[],busy=false,dbl=false;
+const decks=()=>Math.max(.5,Math.round(shoe.length/52*2)/2);
+const tc=()=>Math.trunc(rc/decks());
+const units=t=>t<=1?1:t===2?2:t===3?4:8;
+const deckStr=()=>String(decks()).replace('.',',');
+
+const cardH=(c,back)=>{if(back)return '<div class="card back"></div>';const red=c.s==='♥'||c.s==='♦',v=val(c.r);return `<div class="card ${red?'red':''}"><div class="tl">${c.r}<i>${c.s}</i></div><div class="c">${c.s}</div>${st.lv===1?`<span class="t ${tcls(v)}">${fmt(v)}</span>`:''}</div>`};
+const chipSplit=v=>[80,40,20,10].reduce((a,u)=>{while(v>=u){a+=`<span class="chip s c${u}">${u}</span>`;v-=u}return a},'');
 const pct=a=>a[1]?Math.round(a[0]/a[1]*100)+'%':'–';
-function drawStats(){$('stats').innerHTML=[['Vertės',st.v],['Einamasis',st.r],['Tikrasis',st.t],['Prie stalo',st.s]].map(([n,a])=>`<span>${n}: <b>${pct(a)}</b> <small>(${a[0]}/${a[1]})</small></span>`).join('')+`<span>Geriausia serija: <b>${st.best}</b></span>`}
-drawStats();
+const coach=h=>{$('coach').innerHTML=h};
+const ctrl=h=>{$('ctrl').innerHTML=h};
 
-// hero fan
-$('fan').innerHTML=[{r:'A',s:'♠'},{r:'K',s:'♥'},{r:'5',s:'♣'},{r:'2',s:'♦'},{r:'10',s:'♠'}].map((c,i)=>cardH(c,'big').replace('class="card','style="transform:translateX(-50%) rotate('+((i-2)*12)+'deg)" class="card')).join('');
+function draw(){
+ const show=st.lv===1;
+ $('bank').textContent=st.bank+' €';$('betv').textContent=bet?bet+' €':'–';
+ $('rc').textContent=show?fmt(rc):'?';$('tc').textContent=show?fmt(tc()):'?';
+ $('dk').textContent=deckStr();$('sb').style.width=(shoe.length/(52*DECKS)*100)+'%';
+ $('dc').innerHTML=D.map((c,i)=>cardH(c,i===1&&hole)).join('');
+ $('pc').innerHTML=P.map(c=>cardH(c)).join('');
+ $('dt').textContent=D.length?(hole?pts(D[0]):hand(D).t):'';
+ const ph=hand(P);$('pt').textContent=P.length?(ph.soft&&ph.t<21?'minkšti ':'')+ph.t:'';
+ $('spot').innerHTML=bet?chipSplit(bet):'';
+ $('cheat').style.display=st.lv===3?'none':'flex';
+ $('stats').innerHTML=`<span>Ratų <b>${st.n}</b></span><span>Teisingi sprendimai <b>${pct(st.play)}</b></span><span>Teisingas skaičius <b>${pct(st.cnt)}</b></span><span>Teisingi statymai <b>${pct(st.bet)}</b></span>`;
+}
 
-// nav
-const show=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('show',s.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));if(id==='values'&&!vCur)vNext();if(id==='true'&&tRc===null)tNext();if(id==='shoe'&&!shoe)sStart()};
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.s)});
-document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{show(b.dataset.goto);scrollTo({top:0,behavior:'smooth'})});
+async function take(to,hidden){const c=shoe.pop();to.push(c);if(!hidden){rc+=val(c.r);seen.push(c)}draw();await sleep(380);return c}
 
-// learn
-const G=[[1,'Mažos kortos','2, 3, 4, 5, 6','Iškritus mažai kortai, kaladėje lieka santykinai daugiau didelių. Gerai tau.',['2','3','4','5','6'],'p'],
-[0,'Neutralios','7, 8, 9','Jos beveik neturi įtakos nei tau, nei dileriui. Ignoruok.',['7','8','9'],'z'],
-[-1,'Didelės kortos','10, J, Q, K, A','Iškritus didelei kortai, liko mažiau gerų kortų tau. Blogai tau.',['10','J','Q','K','A'],'m']];
-$('groups').innerHTML=G.map(([v,n,l,t,rs,c])=>`<div class="group"><div class="row"><span class="big-n" style="color:${c==='p'?'var(--good)':c==='m'?'var(--bad)':'var(--mute)'}">${fmt(v)}</span><div><b>${n}</b><br><span class="sum">${l}</span></div></div><div class="cards" style="margin:10px 0">${rs.map((r,i)=>cardH({r,s:S[i%4]})).join('')}</div><span class="sum">${t}</span></div>`).join('');
-function trail(cards,withSum=true){let rc=0;return cards.map(c=>{const v=val(c.r);rc+=v;return `<div class="mini">${cardH(c)}<span class="tag ${tagc(v)}">${fmt(v)}</span>${withSum?`<span class="sum">= ${fmt(rc)}</span>`:''}</div>`}).join('')}
-const ex=()=>{$('example').innerHTML=trail(Array.from({length:10},randCard))};
-ex();$('exNew').onclick=ex;
+// ---------- STATYMAS ----------
+function betPhase(msg=''){
+ phase='bet';bet=0;dbl=false;P=[];D=[];hole=true;
+ if(shoe.length<52*DECKS*.25){shoe=newShoe();rc=0;msg+='<p><b>Batas permaišytas.</b> Skaičius vėl 0.</p>'}
+ if(st.bank<UNIT){st.bank=1000;msg+='<p>Bankas baigėsi, duodu naujus 1000 €.</p>'}
+ $('res').textContent='';draw();
+ ctrl([1,2,4,8].map(u=>`<button class="chip c${u*UNIT}" data-u="${u}" ${u*UNIT>st.bank?'disabled':''} aria-label="Statyti ${u*UNIT} €">${u*UNIT}</button>`).join(''));
+ const t=tc(),u=units(t);
+ let h=msg+'<p><b>Statyk žetoną.</b></p>';
+ if(st.lv===1)h+=`<p>Skaičius ${fmt(rc)}, liko ${deckStr()} kal. → tikrasis ${fmt(rc)} ÷ ${deckStr()} = <b>${fmt(t)}</b>. Statyk <b>${u*UNIT} €</b>.</p><p class="tip">Tikrasis ≤ +1 → 10 €, +2 → 20 €, +3 → 40 €, +4 ir daugiau → 80 €.</p>`;
+ else if(st.lv===2)h+=`<p class="tip">Skaičiuok pats. Tikrasis ≤ +1 → 10 €, +2 → 20 €, +3 → 40 €, +4+ → 80 €.</p>`;
+ if(st.n===0&&!msg)h='<p><b>Sveikas prie stalo!</b> Surink daugiau nei dileris, bet ne daugiau 21.</p><p>Kiekviena korta turi vertę: mažos <span class="tg p">+1</span>, vidutinės <span class="tg z">0</span>, didelės <span class="tg m">−1</span>. Sudėk jas visas. Kuo didesnė suma, tuo daugiau didelių kortų liko ir tuo daugiau verta statyti.</p><p><b>Pradžiai statyk 10 €.</b></p>';
+ coach(h);
+ $('ctrl').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>placeBet(+b.dataset.u));
+}
 
-// 1. values
-let vCur=null,vStreak=0,vLock=false;
-const why={1:'Maža korta (2–6). Ji išėjo, todėl liko daugiau didelių: gerai tau → +1.',0:'Neutrali korta (7–9). Nekeičia nieko → 0.','-1':'Didelė korta (10, J, Q, K, A). Ji išėjo, todėl liko mažiau gerų kortų: blogai tau → −1.'};
-function vNext(){vCur=randCard();vLock=false;$('vSlot').innerHTML=cardH(vCur,'big deal');$('vFb').className='fb';vHud()}
-function vHud(){$('vHud').innerHTML=`<div><small>Serija</small><b>${vStreak}</b></div><div><small>Tikslumas</small><b>${pct(st.v)}</b></div>`}
-function vAns(a){if(!vCur||vLock)return;vLock=true;const v=val(vCur.r),ok=a===v;st.v[1]++;if(ok){st.v[0]++;vStreak++;st.best=Math.max(st.best,vStreak)}else vStreak=0;save();
- const f=$('vFb');f.className='fb show '+(ok?'ok':'no');f.innerHTML=`<strong>${ok?'Teisingai!':'Ne visai.'}</strong> ${vCur.r} = <span class="tag ${tagc(v)}">${fmt(v)}</span>. ${why[v]}`;vHud();setTimeout(vNext,ok?650:1900)}
-document.querySelectorAll('.vb').forEach(b=>b.onclick=()=>vAns(+b.dataset.v));
-addEventListener('keydown',e=>{if(!$('values').classList.contains('show')||e.target.tagName==='INPUT')return;const m={'1':1,'2':0,'3':-1,'+':1,'0':0,'-':-1}[e.key];if(m!==undefined)vAns(m)});
+async function placeBet(u){
+ if(busy)return;busy=true;
+ const t=tc(),want=units(t),ok=u===want;st.bet[1]++;if(ok)st.bet[0]++;
+ bet=u*UNIT;st.bank-=bet;seen=[];phase='deal';
+ const bm=ok?`<p class="ok">✓ Statymas teisingas.</p>`:`<p class="no">✗ Statymas turėjo būti ${want*UNIT} €.</p><p class="tip">Tikrasis skaičius buvo ${fmt(t)} (${fmt(rc)} ÷ ${deckStr()}).</p>`;
+ ctrl('');coach(bm+'<p>Dalinu…</p>');
+ await take(P);await take(D);await take(P);await take(D,true);
+ busy=false;
+ if(pts(D[0])>=10&&hand(D).t===21){await reveal();return finish('Dileris turi blackjack.',bm)}
+ if(hand(P).t===21){await reveal();return finish('',bm)}
+ playPhase(bm);
+}
 
-// 2. running
-let rCards=[],rTimer=null;
-$('rGo').onclick=()=>{clearInterval(rTimer);const n=+$('rN').value,sp=+$('rSp').value,pair=$('rPair').checked;rCards=Array.from({length:n},randCard);let i=0;$('rAsk').style.display='none';$('rFb').className='fb';$('rGo').disabled=true;
- const tick=()=>{if(i>=n){clearInterval(rTimer);$('rSlot').innerHTML=`<div class="cards">${cardH({r:'',s:''},'big back')}</div>`;$('rAsk').style.display='flex';$('rIn').value='';$('rIn').focus();$('rGo').disabled=false;return}
-  const grp=rCards.slice(i,i+(pair?2:1));i+=grp.length;$('rSlot').innerHTML=`<div><div class="cards" style="justify-content:center">${grp.map(c=>cardH(c,'big deal')).join('')}</div><p class="sum" style="text-align:center;margin-top:8px">${i} / ${n}</p></div>`};
- tick();rTimer=setInterval(tick,sp)};
-const rCheck=()=>{const a=parseInt($('rIn').value,10);if(isNaN(a))return;const rc=rCards.reduce((s,c)=>s+val(c.r),0),ok=a===rc;st.r[1]++;if(ok)st.r[0]++;save();
- const p=rCards.filter(c=>val(c.r)>0).length,m=rCards.filter(c=>val(c.r)<0).length;
- const f=$('rFb');f.className='fb show '+(ok?'ok':'no');f.innerHTML=`<strong>${ok?'Teisingai!':'Atsakymas: '+fmt(rc)}</strong> ${ok?'Einamasis skaičius '+fmt(rc)+'.':'Tu įvedei '+fmt(a)+'.'} Mažų kortų ${p} (+${p}), didelių ${m} (−${m}): ${p} − ${m} = ${fmt(rc)}.${ok&&+$('rSp').value>650?' Pabandyk greičiau!':''}<div class="trail">${trail(rCards)}</div>`};
-$('rChk').onclick=rCheck;$('rIn').onkeydown=e=>{if(e.key==='Enter')rCheck()};
+// ---------- STRATEGIJA ----------
+function best(h,up,canD){
+ const {t,soft}=hand(h),weak=up<=6,u=up===11?'A':up;
+ if(soft){
+  if(t>=19)return['S',`Minkšti ${t} yra stipri ranka. Stovėk.`];
+  if(t===18){if(up>=3&&up<=6&&canD)return['D',`Minkšti 18 prieš silpną ${u}: dvigubink.`];if(up<=8)return['S',`Minkšti 18 prieš ${u}: užtenka, stovėk.`];return['H',`Minkšti 18 prieš stiprų ${u} dažnai pralaimi. Imk: tūzas virs 1, perdegti negali.`]}
+  const dl=t===17?3:t>=15?4:5;
+  if(up>=dl&&up<=6&&canD)return['D',`Minkšti ${t} prieš silpną ${u}: dvigubink, perdegti negali.`];
+  return['H',`Minkšti ${t}: tūzas gali virsti 1, todėl imdamas perdegti negali. Imk.`];
+ }
+ if(t>=17)return['S',`${t}: beveik bet kokia korta tave sudegintų. Stovėk.`];
+ if(t>=13)return weak?['S',`Dileris rodo silpną ${u}. Jis dažnai perdega, todėl tu nerizikuok: stovėk.`]:['H',`Dileris rodo stiprų ${u} ir greičiausiai turės 17+. Su ${t} vis tiek pralaimėtum, todėl imk.`];
+ if(t===12)return up>=4&&up<=6?['S',`12 prieš silpną ${u}: stovėk.`]:['H',`12 prieš ${u}: sudegintų tik 10-ukė, imk.`];
+ if(t===11)return canD&&up<=10?['D',`11: daug 10-ukių duos 21. Dvigubink.`]:['H',`11: perdegti negali, imk.`];
+ if(t===10)return canD&&up<=9?['D',`10 prieš ${u}: dvigubink.`]:['H',`10 prieš stiprų ${u}: tik imk.`];
+ if(t===9)return canD&&up>=3&&up<=6?['D',`9 prieš silpną ${u}: dvigubink.`]:['H',`9: perdegti negali, imk.`];
+ return['H',`${t}: perdegti negali, visada imk.`];
+}
+const NAME={H:'imti',S:'stovėti',D:'dvigubinti'};
 
-// 3. true count
-const BETS=[[1,'≤ +1','1 vienetas','Pranašumas kazino pusėje: statyk minimumą.'],[2,'+2','2 vienetai','Maždaug lygios galimybės ar mažas pranašumas tau.'],[4,'+3','4 vienetai','Aiškus pranašumas tau.'],[8,'≥ +4','8 vienetai','Didelis pranašumas: statyk daugiausia.']];
-const betFor=tc=>tc<=1?1:tc===2?2:tc===3?4:8;
-$('betScale').innerHTML=BETS.map(([u,tc,l,t])=>`<div class="step"><b>TS ${tc} → ${l}</b>${t}</div>`).join('');
-let tRc=null,tDk=0;
-const tc=(rc,dk)=>Math.trunc(rc/dk);
-function tNext(){tDk=rnd([0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5]);tRc=Math.round((Math.random()*2-0.6)*(6-tDk+2)*2.2);$('tRc').textContent=fmt(tRc);$('tDk').textContent=String(tDk).replace('.',',');$('tBar1').style.width=((6-tDk)/6*100)+'%';$('tBar2').style.width=(tDk/6*100)+'%';$('tIn').value='';$('tFb').className='fb';$('tHud').innerHTML=`<div><small>Tikslumas</small><b>${pct(st.t)}</b></div>`}
-const tCheck=()=>{const a=parseInt($('tIn').value,10);if(isNaN(a)||tRc===null)return;const t=tc(tRc,tDk),ok=a===t;st.t[1]++;if(ok)st.t[0]++;save();
- const raw=(tRc/tDk).toFixed(2).replace('.',',');const b=betFor(t);
- const f=$('tFb');f.className='fb show '+(ok?'ok':'no');f.innerHTML=`<strong>${ok?'Teisingai!':'Atsakymas: '+fmt(t)}</strong> ${fmt(tRc)} ÷ ${String(tDk).replace('.',',')} = ${raw} → ${fmt(t)}. Statymas: <b>${b} vnt.</b> ${tDk<=1.5&&Math.abs(tRc)>=3?'Pastebėk: likus mažai kortų, tas pats einamasis skaičius reiškia daug daugiau.':''}`;
- $('tHud').innerHTML=`<div><small>Tikslumas</small><b>${pct(st.t)}</b></div>`};
-$('tChk').onclick=tCheck;$('tNext').onclick=tNext;$('tIn').onkeydown=e=>{if(e.key==='Enter'){if($('tFb').classList.contains('show'))tNext();else tCheck()}};
+function playPhase(pre=''){
+ phase='play';draw();
+ const canD=P.length===2&&st.bank>=bet;
+ ctrl(`<button class="act hit" id="aH">Imti</button><button class="act stand" id="aS">Stovėti</button>${canD?'<button class="act dbl" id="aD">Dvigubinti</button>':''}${st.lv>1?'<button id="aT">Užuomina</button>':''}`);
+ const [m,why]=best(P,pts(D[0]),canD);
+ let h=pre+`<p>Turi <b>${hand(P).t}</b>, dileris rodo <b>${D[0].r}</b>.${st.lv>1?' Ką darai?':''}</p>`;
+ if(st.lv===1)h+=`<p>Patarimas: <b>${NAME[m]}</b>. ${why}</p>`;
+ coach(h);
+ const go=a=>act(a,m,why);
+ $('aH').onclick=()=>go('H');$('aS').onclick=()=>go('S');if($('aD'))$('aD').onclick=()=>go('D');
+ if($('aT'))$('aT').onclick=()=>coach(h+`<p class="tip">Užuomina: ${why}</p>`);
+}
 
-// 4. shoe
-const DECKS=6,CUT=Math.round(52*DECKS*0.25);
-let betMsg='',shoe=null,sRc=0,sRound=0,sOk=[0,0],sBet=[0,0],sDealt=[];
-const decksLeft=()=>Math.max(0.5,Math.round(shoe.length/52*2)/2);
-const total=h=>{let t=0,a=0;for(const c of h){if(c.r==='A'){a++;t+=11}else t+='JQK'.includes(c.r)||c.r==='10'?10:+c.r}while(t>21&&a){t-=10;a--}return t};
-const cv=c=>c.r==='A'?11:'JQK'.includes(c.r)||c.r==='10'?10:+c.r;
-function sHud(){$('sRound').textContent=sRound;$('sDecks').textContent=String(decksLeft()).replace('.',',');$('sOk').textContent=sOk.join('/');$('sBetOk').textContent=sBet.join('/');$('sBar').style.width=(shoe.length/(52*DECKS)*100)+'%'}
-function sStart(){shoe=makeShoe(DECKS);sRc=0;sHud();sBetStage('Naujas batas sumaišytas. Einamasis skaičius = 0.')}
-function sBetStage(msg){if(shoe.length<=CUT){shoe=makeShoe(DECKS);sRc=0;msg='Pasiekta perskyrimo korta: batas permaišytas, skaičius vėl 0.'}
- sHud();$('sFb').className='fb';
- $('sStage').innerHTML=`<p>${msg?msg+' ':''}Prieš ratą: kokį statymą darysi? <span class="sum">(Pats apskaičiuok tikrąjį skaičių iš savo einamojo ir likusių kaladžių.)</span></p><div class="row betbtns">${[1,2,4,8].map(u=>`<button data-u="${u}">${u} vnt.</button>`).join('')}</div>`;
- $('sStage').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>sPlaceBet(+b.dataset.u))}
-function sPlaceBet(u){const t=tc(sRc,decksLeft()),want=betFor(t),ok=u===want;sBet[1]++;if(ok)sBet[0]++;
- betMsg=`<p class="sum" style="margin:10px 0 0">Statymas: ${ok?'teisingas':'turėjo būti '+want+' vnt.'} (tikrasis ${fmt(t)}).</p>`;const f=$('sFb');f.className='fb show '+(ok?'ok':'no');f.innerHTML=`<strong>${ok?'Geras statymas.':'Statymas turėjo būti '+want+' vnt.'}</strong> Einamasis ${fmt(sRc)} ÷ ${String(decksLeft()).replace('.',',')} kaladės = tikrasis ${fmt(t)} → ${want} vnt.`;
- sDeal()}
-function sDeal(){sRound++;const take=()=>{const c=shoe.pop();sDealt.push(c);return c};sDealt=[];
- const seats=[[],[],[]],dealer=[];for(let k=0;k<2;k++){seats.forEach(h=>h.push(take()));dealer.push(take())}
- const up=cv(dealer[0]);
- seats.forEach(h=>{while(total(h)<12||(total(h)<17&&up>=7))h.push(take())});
- if(seats.some(h=>total(h)<=21))while(total(dealer)<17)dealer.push(take());
- const names=['Žaidėjas 1','Tu','Žaidėjas 3'];
- const res=h=>total(h)>21?'perdegė':total(dealer)>21?'laimi':total(h)>total(dealer)?'laimi':total(h)===total(dealer)?'lygiosios':'pralaimi';
- $('sStage').innerHTML=`<div class="seat"><h4>Dileris · ${total(dealer)}${total(dealer)>21?' (perdegė)':''}</h4><div class="cards">${dealer.map(c=>cardH(c,'deal')).join('')}</div></div>
- <div class="seats">${seats.map((h,i)=>`<div class="seat"><h4>${names[i]} · ${total(h)} · ${res(h)}</h4><div class="cards">${h.map(c=>cardH(c,'deal')).join('')}</div></div>`).join('')}</div>
- <div class="row" style="margin-top:14px"><label>Naujas einamasis skaičius: <input id="sIn" type="number" inputmode="numeric"></label><button class="go" id="sChk">Tikrinti</button></div>`;
- $('sIn').focus({preventScroll:true});const chk=()=>sCheck();$('sChk').onclick=chk;$('sIn').onkeydown=e=>{if(e.key==='Enter')chk()};sHud()}
-function sCheck(){const a=parseInt($('sIn').value,10);if(isNaN(a))return;const delta=sDealt.reduce((s,c)=>s+val(c.r),0),prev=sRc;sRc+=delta;const ok=a===sRc;sOk[1]++;st.s[1]++;if(ok){sOk[0]++;st.s[0]++}save();
- const f=$('sFb');f.className='fb show '+(ok?'ok':'no');f.innerHTML=`<strong>${ok?'Teisingai: '+fmt(sRc):'Teisingas skaičius: '+fmt(sRc)}</strong> Buvo ${fmt(prev)}, šiame rate ${fmt(delta)}.${ok?'':' Tęsk nuo '+fmt(sRc)+'.'}<div class="trail">${trail(sDealt,false)}</div>${betMsg}<div class="row" style="margin-top:12px"><button class="go" id="sNext">Kitas ratas</button></div>`;
- $('sIn').disabled=true;$('sChk').disabled=true;$('sNext').onclick=()=>sBetStage('');$('sNext').focus({preventScroll:true});sHud()}
+async function act(a,m,why){
+ if(busy)return;busy=true;ctrl('');
+ const ok=a===m;st.play[1]++;if(ok)st.play[0]++;
+ const fb=ok?`<p class="ok">✓ Teisingai: ${NAME[a]}.</p>`:`<p class="no">✗ Geriau buvo ${NAME[m]}.</p><p class="tip">${why}</p>`;
+ if(a==='D'){st.bank-=bet;bet*=2;dbl=true;await take(P);busy=false;if(hand(P).t>21)return finish('',fb);return dealerPlay(fb)}
+ if(a==='H'){await take(P);busy=false;const t=hand(P).t;if(t>21)return finish('',fb);if(t===21)return dealerPlay(fb);return playPhase(fb)}
+ busy=false;dealerPlay(fb);
+}
+
+async function reveal(){hole=false;rc+=val(D[1].r);seen.push(D[1]);draw();await sleep(450)}
+async function dealerPlay(fb){busy=true;phase='dealer';coach(fb+'<p>Dilerio eilė…</p>');await reveal();while(hand(D).t<17)await take(D);busy=false;finish('',fb)}
+
+// ---------- REZULTATAS ----------
+function finish(note,fb){
+ if(hole){hole=false;rc+=val(D[1].r);seen.push(D[1])}
+ phase='end';draw();
+ const p=hand(P).t,d=hand(D).t,pBJ=p===21&&P.length===2,dBJ=d===21&&D.length===2;
+ let win=0,txt;
+ if(p>21)txt='Perdegei −'+bet+' €';
+ else if(pBJ&&!dBJ){win=bet*2.5;txt='Blackjack! +'+bet*1.5+' €'}
+ else if(dBJ&&!pBJ)txt='Dilerio blackjack −'+bet+' €';
+ else if(d>21){win=bet*2;txt='Dileris perdegė! +'+bet+' €'}
+ else if(p>d){win=bet*2;txt='Laimėjai +'+bet+' €'}
+ else if(p===d){win=bet;txt='Lygiosios'}
+ else txt='Pralaimėjai −'+bet+' €';
+ st.bank+=win;st.n++;save();draw();
+ $('res').textContent=txt;
+ const list=seen.map(c=>`${c.r}<span class="tg ${tcls(val(c.r))}">${fmt(val(c.r))}</span>`).join(' ');
+ const delta=seen.reduce((s,c)=>s+val(c.r),0);
+ const head=fb+(note?`<p>${note}</p>`:'');
+ if(st.lv===1){
+  coach(head+`<p>Šio rato kortos: ${list}</p><p>Rato suma ${fmt(delta)} → skaičius dabar <b>${fmt(rc)}</b>.</p>`);
+  ctrl('<button class="act next" id="nx">Kitas ratas</button>');$('nx').onclick=()=>betPhase();$('nx').focus({preventScroll:true});
+ }else{
+  coach(head+`<p><b>Koks dabar einamasis skaičius?</b></p><div class="ask"><input id="ain" type="number" inputmode="numeric" aria-label="Einamasis skaičius"><button class="next" id="ack">Tikrinti</button></div>`);
+  ctrl('');
+  const chk=()=>{const v=parseInt($('ain').value,10);if(isNaN(v))return;const ok=v===rc;st.cnt[1]++;if(ok)st.cnt[0]++;save();
+   betPhase(ok?`<p class="ok">✓ Skaičius ${fmt(rc)} teisingas.</p>`:`<p class="no">✗ Skaičius ${fmt(rc)}, ne ${fmt(v)}.</p><p class="tip">Šio rato kortos: ${list} (iš viso ${fmt(delta)})</p>`)};
+  $('ack').onclick=chk;$('ain').onkeydown=e=>{if(e.key==='Enter')chk()};$('ain').focus({preventScroll:true});
+ }
+}
+
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.lv=+b.dataset.l;save();document.querySelectorAll('#lv button').forEach(x=>x.classList.toggle('on',x===b));draw();if(phase==='bet')betPhase()});
+document.querySelectorAll('#lv button').forEach(x=>x.classList.toggle('on',+x.dataset.l===st.lv));
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||phase!=='play'||busy)return;const k={h:'aH',s:'aS',d:'aD'}[e.key.toLowerCase()];if(k&&$(k))$(k).click()});
+betPhase();
 }
 </script>
 </body>
