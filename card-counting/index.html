@@ -83,7 +83,7 @@ button:disabled{opacity:.4;cursor:default}
 <header>
  <h1>Blackjack: mokykis skaičiuoti</h1>
  <div class="lv" id="lv">
-  <button class="help" id="helpB">Kaip tai veikia?</button><button data-l="1" class="on">1 · Su pagalba</button><button data-l="2">2 · Be skaičiaus</button><button data-l="3">3 · Pro</button>
+  <button class="help" id="helpB">Kaip tai veikia?</button><button data-l="0">0 · Tik skaičiuok</button><button data-l="1" class="on">1 · Su pagalba</button><button data-l="2">2 · Be skaičiaus</button><button data-l="3">3 · Pro</button>
  </div>
 </header>
 
@@ -116,8 +116,9 @@ const pts=c=>c.r==='A'?11:['10','J','Q','K'].includes(c.r)?10:+c.r;
 const hand=h=>{let t=0,a=0;for(const c of h){t+=pts(c);if(c.r==='A')a++}while(t>21&&a){t-=10;a--}return{t,soft:a>0}};
 const newShoe=()=>{const d=[];for(let k=0;k<DECKS;k++)for(const s of S)for(const r of R)d.push({r,s});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d};
 
-let st={bank:1000,lv:1,n:0,play:[0,0],cnt:[0,0],bet:[0,0]};
+let st={bank:1000,lv:0,n:0,play:[0,0],cnt:[0,0],bet:[0,0]};
 try{Object.assign(st,JSON.parse(localStorage.getItem('bj-count')||'{}'))}catch(e){}
+if(!st.v2){st.lv=0;st.v2=1}
 const save=()=>{try{localStorage.setItem('bj-count',JSON.stringify(st))}catch(e){}};
 
 let shoe=newShoe(),rc=0,P=[],D=[],hole=true,bet=0,phase='bet',seen=[],busy=false,dbl=false;
@@ -126,14 +127,14 @@ const tc=()=>Math.trunc(rc/decks());
 const units=t=>t<=1?1:t===2?2:t===3?4:8;
 const deckStr=()=>String(decks()).replace('.',',');
 
-const cardH=(c,back)=>{if(back)return '<div class="card back"></div>';const red=c.s==='♥'||c.s==='♦',v=val(c.r);return `<div class="card ${red?'red':''}"><div class="tl">${c.r}<i>${c.s}</i></div><div class="c">${c.s}</div>${st.lv===1?`<span class="t ${tcls(v)}">${fmt(v)}</span>`:''}</div>`};
+const cardH=(c,back)=>{if(back)return '<div class="card back"></div>';const red=c.s==='♥'||c.s==='♦',v=val(c.r);return `<div class="card ${red?'red':''}"><div class="tl">${c.r}<i>${c.s}</i></div><div class="c">${c.s}</div>${st.lv===1||(st.lv===0&&c.done)?`<span class="t ${tcls(v)}">${fmt(v)}</span>`:''}</div>`};
 const chipSplit=v=>[80,40,20,10].reduce((a,u)=>{while(v>=u){a+=`<span class="chip s c${u}">${u}</span>`;v-=u}return a},'');
 const pct=a=>a[1]?Math.round(a[0]/a[1]*100)+'%':'–';
 const coach=h=>{$('coach').innerHTML=h};
 const ctrl=h=>{$('ctrl').innerHTML=h};
 
 function draw(){
- const show=st.lv===1;
+ const show=st.lv<=1;
  $('bank').textContent=st.bank+' €';$('betv').textContent=bet?bet+' €':'–';
  $('rc').textContent=show?fmt(rc):'?';$('tc').textContent=show?fmt(tc()):'?';
  $('dk').textContent=deckStr();$('sb').style.width=(shoe.length/(52*DECKS)*100)+'%';
@@ -146,7 +147,17 @@ function draw(){
  $('stats').innerHTML=`<span>Ratų <b>${st.n}</b></span><span>Teisingi sprendimai <b>${pct(st.play)}</b></span><span>Teisingas skaičius <b>${pct(st.cnt)}</b></span><span>Teisingi statymai <b>${pct(st.bet)}</b></span>`;
 }
 
-async function take(to,hidden){const c=shoe.pop();to.push(c);if(!hidden){rc+=val(c.r);seen.push(c)}draw();await sleep(380);return c}
+async function take(to,hidden){const c=shoe.pop();to.push(c);if(!hidden)await count(c);else{draw();await sleep(380)}return c}
+async function count(c){draw();if(st.lv===0){await sleep(250);await askTag(c)}rc+=val(c.r);c.done=1;seen.push(c);draw();await sleep(st.lv===0?150:380)}
+const WHY={1:'2, 3, 4, 5, 6 yra mažos kortos → +1',0:'7, 8, 9 yra vidutinės kortos → 0','-1':'10, J, Q, K, A yra didelės kortos → −1'};
+let tagRes=null;
+function askTag(c){return new Promise(res=>{const v=val(c.r);
+ const q=pre=>{coach(pre+`<p>Nauja korta: <b style="font-size:22px">${c.r}</b>. Kiek ji verta?</p><p class="tip">Dabartinis skaičius: <b>${fmt(rc)}</b></p>`);
+  ctrl(`<button class="act hit" data-t="1">+1</button><button class="act" style="background:#5f6f67;border-color:#5f6f67" data-t="0">0</button><button class="act stand" data-t="-1">−1</button>`);
+  $('ctrl').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>pick(+b.dataset.t))};
+ const pick=a=>{if(a===v){tagRes=null;st.cnt[1]++;st.cnt[0]++;save();coach(`<p class="ok">✓ ${c.r} = ${fmt(v)}</p><p>Skaičius: ${fmt(rc)} ${v>=0?'+':'−'} ${Math.abs(v)} = <b style="font-size:22px">${fmt(rc+v)}</b></p>`);ctrl('');setTimeout(res,750)}
+  else{st.cnt[1]++;save();q(`<p class="no">✗ Ne. ${WHY[v]}. Pabandyk dar.</p>`)}};
+ tagRes=pick;q('')})}
 
 // ---------- STATYMAS ----------
 function betPhase(msg=''){
@@ -161,22 +172,36 @@ function betPhase(msg=''){
  if(st.lv===1)h+=`<p><b>Ką sako skaičius:</b> ${mean}</p><p class="tip">Skaičius ${fmt(rc)}, liko ${deckStr()} kal. → ${fmt(rc)} ÷ ${deckStr()} = tikrasis <b>${fmt(t)}</b> → statyk <b>${u*UNIT} €</b>.</p><p class="tip">Tikrasis ≤ +1 → 10 €, +2 → 20 €, +3 → 40 €, +4 ir daugiau → 80 €.</p>`;
  else if(st.lv===2)h+=`<p class="tip">Skaičiuok pats. Tikrasis ≤ +1 → 10 €, +2 → 20 €, +3 → 40 €, +4+ → 80 €.</p>`;
  if(st.n===0&&!msg)h='<p><b>Sveikas prie stalo!</b> Surink daugiau nei dileris, bet ne daugiau 21.</p><p>Kiekviena korta turi vertę: mažos <span class="tg p">+1</span>, vidutinės <span class="tg z">0</span>, didelės <span class="tg m">−1</span>. Sudėk jas visas. Kuo didesnė suma, tuo daugiau didelių kortų liko ir tuo daugiau verta statyti.</p><p><b>Pradžiai statyk 10 €.</b></p>';
+ if(st.lv===0){
+  ctrl('<button class="act next" id="dl">Dalinti kortas</button>');$('dl').onclick=()=>placeBet(u);
+  h=msg+`<p><b>Šiame lygyje tu tik skaičiuoji.</b> Aš žaidžiu ir statau už tave, o tu kiekvienai kortai spaudi jos vertę.</p><p>Skaičius dabar <b>${fmt(rc)}</b>: ${mean}${u>1?` Todėl statau ${u*UNIT} €.`:''}</p>`;
+  if(st.n===0&&!msg)h='<p><b>Pradėkim nuo paprasčiausio.</b> Nieko nereikia sprendžiant žaisti: aš žaidžiu už tave.</p><p>Tavo darbas: kai ant stalo atsiranda korta, paspausk jos vertę. Mažos 2–6 → <span class="tg p">+1</span>. Vidutinės 7–9 → <span class="tg z">0</span>. Didelės 10, J, Q, K, A → <span class="tg m">−1</span>.</p><p>Spausk <b>Dalinti kortas</b>.</p>';
+  coach(h);return}
  coach(h);
  $('ctrl').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>placeBet(+b.dataset.u));
 }
 
 async function placeBet(u){
  if(busy)return;busy=true;
- const t=tc(),want=units(t),ok=u===want;st.bet[1]++;if(ok)st.bet[0]++;
+ const t=tc(),want=units(t),ok=u===want;if(st.lv>0){st.bet[1]++;if(ok)st.bet[0]++}
  bet=u*UNIT;st.bank-=bet;seen=[];phase='deal';
- const bm=ok?`<p class="ok">✓ Statymas teisingas.</p>`:`<p class="no">✗ Statymas turėjo būti ${want*UNIT} €.</p><p class="tip">Tikrasis skaičius buvo ${fmt(t)} (${fmt(rc)} ÷ ${deckStr()}).</p>`;
+ const bm=st.lv===0?'':ok?`<p class="ok">✓ Statymas teisingas.</p>`:`<p class="no">✗ Statymas turėjo būti ${want*UNIT} €.</p><p class="tip">Tikrasis skaičius buvo ${fmt(t)} (${fmt(rc)} ÷ ${deckStr()}).</p>`;
  ctrl('');coach(bm+'<p>Dalinu…</p>');
  await take(P);await take(D);await take(P);await take(D,true);
  busy=false;
  if(pts(D[0])>=10&&hand(D).t===21){await reveal();return finish('Dileris turi blackjack.',bm)}
  if(hand(P).t===21){await reveal();return finish('',bm)}
+ if(st.lv===0)return autoPlay();
  playPhase(bm);
 }
+async function autoPlay(){
+ busy=true;
+ while(true){const canD=P.length===2&&st.bank>=bet,[m,why]=best(P,pts(D[0]),canD);
+  coach(`<p>Turiu <b>${hand(P).t}</b>, dileris rodo <b>${D[0].r}</b>. Aš <b>${NAME[m]==='imti'?'imu':NAME[m]==='stovėti'?'stoviu':'dvigubinu'}</b>.</p><p class="tip">${why}</p>`);ctrl('');await sleep(1600);
+  if(m==='S')break;
+  if(m==='D'){st.bank-=bet;bet*=2;dbl=true;await take(P);break}
+  await take(P);const t=hand(P).t;if(t>21){busy=false;return finish('','')}if(t===21)break}
+ busy=false;dealerPlay('')}
 
 // ---------- STRATEGIJA ----------
 function best(h,up,canD){
@@ -220,12 +245,12 @@ async function act(a,m,why){
  busy=false;dealerPlay(fb);
 }
 
-async function reveal(){hole=false;rc+=val(D[1].r);seen.push(D[1]);draw();await sleep(450)}
+async function reveal(){hole=false;await count(D[1])}
 async function dealerPlay(fb){busy=true;phase='dealer';coach(fb+'<p>Dilerio eilė…</p>');await reveal();while(hand(D).t<17)await take(D);busy=false;finish('',fb)}
 
 // ---------- REZULTATAS ----------
-function finish(note,fb){
- if(hole){hole=false;rc+=val(D[1].r);seen.push(D[1])}
+async function finish(note,fb){
+ if(hole)await reveal();
  phase='end';draw();
  const p=hand(P).t,d=hand(D).t,pBJ=p===21&&P.length===2,dBJ=d===21&&D.length===2;
  let win=0,txt;
@@ -241,7 +266,7 @@ function finish(note,fb){
  const list=seen.map(c=>`${c.r}<span class="tg ${tcls(val(c.r))}">${fmt(val(c.r))}</span>`).join(' ');
  const delta=seen.reduce((s,c)=>s+val(c.r),0);
  const head=fb+(note?`<p>${note}</p>`:'');
- if(st.lv===1){
+ if(st.lv<=1){
   coach(head+`<p>Šio rato kortos: ${list}</p><p>Rato suma ${fmt(delta)} → skaičius dabar <b>${fmt(rc)}</b>.</p>`);
   ctrl('<button class="act next" id="nx">Kitas ratas</button>');$('nx').onclick=()=>betPhase();$('nx').focus({preventScroll:true});
  }else{
@@ -255,7 +280,7 @@ function finish(note,fb){
 
 $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.lv=+b.dataset.l;save();document.querySelectorAll('#lv button').forEach(x=>x.classList.toggle('on',x===b));draw();if(phase==='bet')betPhase()});
 document.querySelectorAll('#lv button').forEach(x=>x.classList.toggle('on',+x.dataset.l===st.lv));
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||phase!=='play'||busy)return;const k={h:'aH',s:'aS',d:'aD'}[e.key.toLowerCase()];if(k&&$(k))$(k).click()});
+addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT'&&tagRes){const m={'1':1,'2':0,'3':-1,'+':1,'0':0,'-':-1}[e.key];if(m!==undefined){tagRes(m);return}}if(e.target.tagName==='INPUT'||phase!=='play'||busy)return;const k={h:'aH',s:'aS',d:'aD'}[e.key.toLowerCase()];if(k&&$(k))$(k).click()});
 betPhase();
 
 // ---------- PAAIŠKINIMAS ----------
