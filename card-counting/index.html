@@ -74,6 +74,28 @@ button:disabled{opacity:.4;cursor:default}
 .slide .nav .back{background:#eee3cf;border-color:#eee3cf;color:#2a2117}
 .dots{color:#9a8a70;font-weight:800}
 .big{font-size:22px;font-weight:900;text-align:center;margin:6px 0 12px}
+.slide.wide{max-width:680px;max-height:calc(100vh - 32px);overflow:auto}
+.mt{background:radial-gradient(ellipse at 50% 20%,#178a57,#0f6a43 60%,#0a4a2f);border:6px solid #3b1d0b;border-radius:18px 18px 90px 90px/18px 18px 50px 50px;padding:10px 8px 18px;color:#fff}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.sp{text-align:center}.sp .who{font-size:13px;font-weight:800;color:#cfe8d9}.sp.me .who{color:var(--gold)}
+.sp .tip{color:#cfe8d9;font-size:13px}
+.mcs{display:flex;justify-content:center;gap:4px;min-height:74px;flex-wrap:wrap}
+.mcw{display:flex;flex-direction:column;align-items:center;gap:3px;transition:transform .3s}
+.mcw .card{margin:0;width:42px;height:58px;animation:none;border-radius:6px}.mcw .card .c{font-size:20px}.mcw .card .tl{font-size:12px;top:3px;left:4px}.mcw .card .tl i{font-size:10px}
+.mcw.new .card{animation:deal .4s ease-out;box-shadow:0 0 0 3px var(--gold),0 4px 10px rgba(0,0,0,.4)}
+.mcw .tg{font-size:12px}
+.cnt{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 8px;font-weight:800;color:#6b5a45}
+.cnt b{font-size:38px;line-height:1;padding:4px 16px;border-radius:12px;color:#fff}
+.cnt b.p{background:#25a052}.cnt b.z{background:#5f6f67}.cnt b.m{background:var(--red)}
+.say{font-size:17px;min-height:96px;background:#f3ead8;border-radius:12px;padding:10px 14px}
+.say .tip,.slide .tip{color:#6b5a45;font-size:14px}
+.mt .tip{color:#cfe8d9!important}
+.slide .nav{flex-wrap:wrap}
+.skip{display:block;margin:10px auto 0;background:none;border:0;color:#6b5a45;text-decoration:underline;font-weight:600}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opt{background:#f3ead8;color:#2a2117;border-color:#e2d4b8;text-align:left}
+.opt.right{background:#25a052;color:#fff;border-color:#25a052;opacity:1}.opt.wrong{background:var(--red);color:#fff;border-color:var(--red);opacity:1}
+.okq{color:#17803a;font-weight:800;font-size:19px}.noq{color:#c01f33;font-weight:800;font-size:19px}
 .help{background:var(--gold);color:#221a00;border-color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.card{animation:none}}
 </style>
@@ -83,7 +105,7 @@ button:disabled{opacity:.4;cursor:default}
 <header>
  <h1>Blackjack: mokykis skaičiuoti</h1>
  <div class="lv" id="lv">
-  <button class="help" id="helpB">Kaip tai veikia?</button><button data-l="0">0 · Tik skaičiuok</button><button data-l="1" class="on">1 · Su pagalba</button><button data-l="2">2 · Be skaičiaus</button><button data-l="3">3 · Pro</button>
+  <button class="help" id="helpB">▶ Pamoka nuo 0</button><button data-l="0">0 · Tik skaičiuok</button><button data-l="1" class="on">1 · Su pagalba</button><button data-l="2">2 · Be skaičiaus</button><button data-l="3">3 · Pro</button>
  </div>
 </header>
 
@@ -283,21 +305,74 @@ document.querySelectorAll('#lv button').forEach(x=>x.classList.toggle('on',+x.da
 addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT'&&tagRes){const m={'1':1,'2':0,'3':-1,'+':1,'0':0,'-':-1}[e.key];if(m!==undefined){tagRes(m);return}}if(e.target.tagName==='INPUT'||phase!=='play'||busy)return;const k={h:'aH',s:'aS',d:'aD'}[e.key.toLowerCase()];if(k&&$(k))$(k).click()});
 betPhase();
 
-// ---------- PAAIŠKINIMAS ----------
-const ex=(rs,tags)=>`<div class="ex">${rs.map((r,i)=>{const c={r,s:S[i%4]},v=val(r);return `<div style="text-align:center">${cardH(c).replace(/<span class="t[^<]*<\/span>/,'')}${tags?`<span class="tg ${tcls(v)}">${fmt(v)}</span>`:''}</div>`}).join('')}</div>`;
-const SL=[
- ['Kam skaičiuoti kortas?',`<p><b>Didelės kortos</b> (10, J, Q, K, A) padeda <b>tau</b>: dažniau gauni blackjack, o dileris dažniau perdega.</p><p><b>Mažos kortos</b> (2–6) padeda <b>dileriui</b>.</p><p>Jei žinai, kad kaladėje <b>liko daug didelių kortų</b>, verta statyti daugiau. Skaičiavimas tam ir yra: kad žinotum, ko liko.</p>`],
- ['Kaip žinoti, ko liko?',`<p>Nereikia įsiminti kortų. Galvoje laikai <b>vieną skaičių</b> ir jį keiti su kiekviena matyta korta:</p>${ex(['2','5','6','8','9','K','A'],1)}<p><span class="tg p">+1</span> išėjo maža (bloga tau) korta, todėl likusios tapo geresnės.<br><span class="tg m">−1</span> išėjo didelė (gera tau) korta, todėl likusios tapo blogesnės.<br><span class="tg z">0</span> 7, 8, 9: nekreipk dėmesio.</p>`],
- ['Pavyzdys',`<p>Ant stalo išėjo šios kortos:</p>${ex(['5','3','K','6','2'],1)}<div class="big">+1 +1 −1 +1 +1 = +3</div><p>Išėjo 4 mažos ir tik 1 didelė, vadinasi kaladėje <b>liko daugiau didelių</b>. Skaičius <b>+3</b> = gerai tau, statyk daugiau.</p><p>Jei skaičius būtų <b>−3</b>, būtų atvirkščiai: statyk mažiausiai.</p>`],
- ['Ką daryti žaidime',`<p><b>1.</b> Kiekvieną matomą kortą (savo, dilerio) pridedi prie skaičiaus galvoje.</p><p><b>2.</b> Prieš statydamas žiūri: skaičius <b>didelis pliusas</b> → statai daugiau. <b>0 ar minusas</b> → statai mažiausiai.</p><p><b>3.</b> Ar imti, ar stovėti, sprendžia ne skaičius, o tavo ir dilerio kortos. Tai pataria mokytojas.</p><p><b>4.</b> Kai batas permaišomas, skaičius vėl 0.</p><p class="tip">Smulkmena: kuo daugiau kaladžių liko, tuo skaičius „silpnesnis“, todėl jis padalijamas iš kaladžių (tikrasis skaičius). 1 lygyje tai paskaičiuoja žaidimas.</p>`]
+// ---------- PAMOKA NUO 0 ----------
+const mc=(r,su,tag,isNew)=>{if(r==='?')return `<div class="mcw"><div class="card back"></div></div>`;const v=val(r),red=su==='♥'||su==='♦';return `<div class="mcw ${isNew?'new':''}"><div class="card ${red?'red':''}"><div class="tl">${r}<i>${su}</i></div><div class="c">${su}</div></div>${tag?`<span class="tg ${tcls(v)}">${fmt(v)}</span>`:''}</div>`};
+const WHO={d:'Dileris',f1:'Draugas Tomas',y:'TU',f2:'Draugė Eglė'};
+const L=[
+ {say:'Žaidžiate su draugais blackjack. <b>Galvoje laikai tik VIENĄ skaičių.</b> Prieš pirmą ratą jis lygus <b>0</b>.'},
+ {w:'f1',c:['5','♣'],say:'Tomas gavo <b>5</b>. Maža korta (2–6) → <b>+1</b>.<br>Skaičius: 0 + 1 = <b>1</b>.<br><span class="tip">Taip, draugų kortas irgi skaičiuoji!</span>'},
+ {w:'y',c:['K','♥'],say:'Tu gavai <b>K</b>. Didelė korta (10, J, Q, K, A) → <b>−1</b>.<br>Skaičius: 1 − 1 = <b>0</b>.'},
+ {w:'f2',c:['3','♠'],say:'Eglė gavo <b>3</b>. Maža → <b>+1</b>.<br>Skaičius: 0 + 1 = <b>1</b>.'},
+ {w:'d',c:['6','♦'],say:'Dileris atvertė <b>6</b>. Maža → <b>+1</b>.<br>Skaičius: 1 + 1 = <b>2</b>.'},
+ {w:'f1',c:['8','♠'],say:'Tomas gavo <b>8</b>. 7, 8, 9 → <b>0</b>, nieko nekeiti.<br>Skaičius lieka <b>2</b>.'},
+ {w:'y',c:['9','♣'],say:'Tu gavai <b>9</b> → <b>0</b>. Skaičius lieka <b>2</b>.<br><span class="tip">Dėmesio: tavo rankoje K + 9 = <b>19 taškų</b>. Taškai rodo, ar laimėsi ratą. Skaičius (+2) yra <b>visai kitas dalykas</b>. Jų nemaišyk!</span>'},
+ {w:'f2',c:['2','♥'],say:'Eglė gavo <b>2</b>. Maža → <b>+1</b>.<br>Skaičius: 2 + 1 = <b>3</b>.'},
+ {w:'d',c:['?'],say:'Dileris gavo kortą <b>užverstą</b>. Jos nematai, todėl <b>dar neskaičiuoji</b>. Skaičius lieka <b>3</b>.'},
+ {w:'f2',c:['4','♣'],say:'Eglė paėmė dar vieną kortą: <b>4</b>. Maža → <b>+1</b>.<br>Skaičius: 3 + 1 = <b>4</b>.'},
+ {w:'d',c:['Q','♠'],flip:1,say:'Dileris apvertė kortą: <b>Q</b>. Dabar matai, todėl skaičiuoji: <b>−1</b>.<br>Skaičius: 4 − 1 = <b>3</b>.'},
+ {say:'Ratas baigtas, o skaičius <b>+3</b>.<br><b>Kitame rate NEpradedi nuo 0!</b> Tęsi nuo +3. Į 0 grįžti tik tada, kai kortos permaišomos.'},
+ {say:'<b>O kam viso to reikia?</b><br>+3 reiškia: išėjo daug mažų kortų, todėl kaladėje <b>liko daug didelių</b> (10, J, Q, K, A). Jos padeda TAU: dažniau gausi 20, 21 ar blackjack, o dileris dažniau perdegs.<br>👉 <b>Skaičius didelis pliusas → statyk daugiau. Minusas → statyk mažai.</b>'},
+ {say:'Su draugais dažniausiai žaidžiama <b>viena kaladė</b>, todėl nieko dalinti nereikia: +3 ir yra +3.<br>Dabar pasitikrink save klausimais 👇'}
+];
+const Q=[
+ {q:'Žaidi su draugais. Ar skaičiuoji ir <b>draugų</b> kortas?',o:['Taip, visas kortas, kurias matau','Ne, tik savo'],a:0,w:'Skaičiuoji VISAS matomas kortas: savo, draugų ir dilerio. Kiekviena išėjusi korta keičia tai, kas liko kaladėje.'},
+ {q:'Korta: <b>4</b>. Kiek ji verta?',o:['+1','0','−1'],a:0,w:'2, 3, 4, 5, 6 yra mažos kortos → +1.'},
+ {q:'Korta: <b>Q</b>. Kiek ji verta?',o:['+1','0','−1'],a:2,w:'10, J, Q, K, A yra didelės kortos → −1.'},
+ {q:'Korta: <b>8</b>. Kiek ji verta?',o:['+1','0','−1'],a:1,w:'7, 8, 9 → 0, nieko nekeiti.'},
+ {q:'Tavo ranka: <b>K ir 5</b>. Kiek pasikeičia skaičius?',o:['+15','+1','0','−1'],a:2,w:'K = −1, 5 = +1, todėl −1 + 1 = 0. Taškų (15) nesumuok: taškai ir skaičius yra skirtingi dalykai.'},
+ {q:'Ar tavo <b>taškai</b> (pvz. 19) ir <b>skaičius</b> (pvz. +3) yra tas pats?',o:['Taip','Ne, tai du skirtingi dalykai'],a:1,w:'Taškai rodo, ar laimėsi šį ratą. Skaičius rodo, kokios kortos liko kaladėje, ir kiek statyti kitą kartą.'},
+ {q:'Ant stalo: tavo <b>10 ir 6</b>, draugo <b>2 ir 3</b>, dilerio <b>A</b>. Koks skaičius?',o:['+1','+2','0','−1'],a:0,w:'10 = −1, 6 = +1, 2 = +1, 3 = +1, A = −1. Iš viso: −1 + 1 + 1 + 1 − 1 = +1.'},
+ {q:'Dileris turi <b>užverstą</b> kortą. Ar ją skaičiuoji?',o:['Taip, spėju','Ne, tik kai ją apverčia'],a:1,w:'Skaičiuoji tik tai, ką matai. Kai dileris ją apvers, tada ir pridėsi.'},
+ {q:'Ratas baigėsi, skaičius <b>+4</b>. Prasideda naujas ratas. Nuo ko skaičiuoji?',o:['Nuo 0','Toliau nuo +4'],a:1,w:'Skaičius tęsiasi per visus ratus. Į 0 grįžti tik tada, kai kortos permaišomos.'},
+ {q:'Skaičius <b>+5</b>. Ką tai reiškia?',o:['Liko daug didelių kortų, statau daugiau','Liko daug mažų kortų, statau mažiau'],a:0,w:'Pliusas = išėjo mažos, liko didelės. Didelės kortos padeda tau.'},
+ {q:'Skaičius <b>−3</b>. Ką darai?',o:['Statau daugiau','Statau mažiausiai'],a:1,w:'Minusas = išėjo didelės, liko mažos. Tai gerai dileriui, todėl statai mažai.'},
+ {q:'Kada skaičius grįžta į <b>0</b>?',o:['Kiekvieno rato pradžioje','Kai kortos permaišomos'],a:1,w:'Tik po permaišymo. Kitaip skaičius keliauja iš rato į ratą.'}
 ];
 const intro=document.createElement('div');intro.className='intro';document.body.appendChild(intro);
-let si=0;
-function slide(){const [t,b]=SL[si];intro.innerHTML=`<div class="slide" role="dialog" aria-modal="true" aria-label="${t}"><h2>${t}</h2>${b}<div class="nav"><button class="back" id="iB" ${si?'':'style="visibility:hidden"'}>Atgal</button><span class="dots">${si+1} / ${SL.length}</span><button id="iN">${si<SL.length-1?'Toliau':'Žaisti!'}</button></div></div>`;
- $('iB').onclick=()=>{si--;slide()};$('iN').onclick=()=>{if(si<SL.length-1){si++;slide()}else{intro.classList.remove('show');st.seen=1;save()}};$('iN').focus()}
-const openIntro=()=>{si=0;slide();intro.classList.add('show')};
+let li=0,timer=null,qi=0,qs=0;
+const stop=()=>{clearInterval(timer);timer=null};
+function lesson(){
+ const H={d:[],f1:[],y:[],f2:[]};let cnt=0;
+ L.slice(0,li+1).forEach((x,k)=>{if(!x.w)return;const [r,su]=x.c;const nw=k===li;
+  if(x.flip){const i=H.d.findIndex(c=>c[0]==='?');H.d[i]=[r,su,nw]}else H[x.w].push([r,su,nw]);
+  if(r!=='?')cnt+=val(r)});
+ const spot=w=>`<div class="sp ${w==='y'?'me':''}"><div class="who">${WHO[w]}</div><div class="mcs">${H[w].map(c=>mc(c[0],c[1],1,c[2])).join('')||'<span class="tip">–</span>'}</div>${w==='y'&&H.y.length?`<div class="tip">taškai: ${hand(H.y.map(c=>({r:c[0]}))).t}</div>`:''}</div>`;
+ const last=li===L.length-1;
+ intro.innerHTML=`<div class="slide wide" role="dialog" aria-modal="true" aria-label="Pamoka"><h2>Pamoka nuo nulio</h2>
+ <div class="mt">${spot('d')}<div class="row3">${spot('f1')}${spot('y')}${spot('f2')}</div></div>
+ <div class="cnt"><span>Skaičius galvoje</span><b class="${tcls(cnt)}" id="cntB">${fmt(cnt)}</b></div>
+ <p class="say">${L[li].say}</p>
+ <div class="nav"><button class="back" id="lB" ${li?'':'disabled'}>◀ Atgal</button><button class="back" id="lP">${timer?'❚❚ Pauzė':'▶ Auto'}</button><span class="dots">${li+1}/${L.length}</span><button id="lN">${last?'Klausimai →':'Toliau'}</button></div>
+ <button class="skip" id="lX">Praleisti ir žaisti</button></div>`;
+ $('lB').onclick=()=>{stop();li--;lesson()};
+ $('lN').onclick=()=>{stop();if(last){qi=0;qs=0;quiz()}else{li++;lesson()}};
+ $('lP').onclick=()=>{if(timer){stop();lesson()}else{timer=setInterval(()=>{if(li<L.length-1){li++;lesson()}else{stop();lesson()}},4200);if(li<L.length-1){li++}lesson()}};
+ $('lX').onclick=close;
+}
+function quiz(){
+ if(qi>=Q.length){intro.innerHTML=`<div class="slide" role="dialog" aria-modal="true"><h2>Rezultatas: ${qs} / ${Q.length}</h2><p>${qs>=Q.length-1?'Puiku, supratai esmę! Dabar praktika prie stalo: 0 lygyje tu tik spaudi kortų vertes.':'Pažiūrėk pamoką dar kartą arba tiesiog pradėk žaisti 0 lygį: ten kiekvieną klaidą paaiškinsiu.'}</p><div class="nav"><button class="back" id="qR">Pamoka iš naujo</button><button id="qG">Žaisti! ▶</button></div></div>`;
+  $('qR').onclick=()=>{li=0;lesson()};$('qG').onclick=close;$('qG').focus();return}
+ const x=Q[qi];
+ intro.innerHTML=`<div class="slide" role="dialog" aria-modal="true" aria-label="Klausimas"><div class="dots">Klausimas ${qi+1} / ${Q.length} · teisingai ${qs}</div><h2 style="font-size:24px;margin-top:6px">${x.q}</h2><div class="opts">${x.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div id="qW"></div></div>`;
+ intro.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===x.a;if(ok)qs++;
+  intro.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.i===x.a)o.classList.add('right');else if(o===b)o.classList.add('wrong')});
+  $('qW').innerHTML=`<p class="${ok?'okq':'noq'}">${ok?'✓ Teisingai!':'✗ Ne visai.'}</p><p>${x.w}</p><div class="nav"><span></span><button id="qN">Toliau ▶</button></div>`;
+  $('qN').onclick=()=>{qi++;quiz()};$('qN').focus()});
+}
+function close(){stop();intro.classList.remove('show');st.seen2=1;if(st.lv!==0&&st.n===0){st.lv=0}save();document.querySelectorAll('#lv button[data-l]').forEach(x=>x.classList.toggle('on',+x.dataset.l===st.lv));if(phase==='bet')betPhase()}
+const openIntro=()=>{li=0;lesson();intro.classList.add('show')};
 $('helpB').onclick=openIntro;
-if(!st.seen)openIntro();
+if(!st.seen2)openIntro();
 }
 </script>
 </body>
