@@ -62,6 +62,19 @@ button:disabled{opacity:.4;cursor:default}
 .stats{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;color:var(--mute);font-size:14px;margin-top:14px}
 .stats b{color:var(--ink)}
 @media(max-width:560px){.card{width:60px;height:84px;margin-left:-22px}.cards{min-height:90px;padding-left:22px}.card .c{font-size:30px}.card .tl{font-size:15px}.card .tl i{font-size:13px}.table{border-width:8px;padding:10px 8px 30px;border-radius:20px 20px 120px 120px/20px 20px 70px 70px}.shoe{width:90px}.table{min-height:0}.ctrl .act{min-width:0;flex:1 1 40%}}
+.intro{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;padding:16px;z-index:9}
+.intro.show{display:grid}
+.slide{background:#fffaf0;color:#2a2117;border-radius:20px;padding:22px;max-width:560px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.slide h2{font-size:clamp(24px,5vw,30px);line-height:1.1;margin:0 0 10px;color:#0f6a43}
+.slide p{margin:0 0 10px}
+.slide .ex{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0 16px}
+.slide .ex .card{margin:0;animation:none;width:56px;height:78px}.slide .ex .card .c{font-size:28px}.slide .ex .card .tl{font-size:14px}.slide .ex .card .tl i{font-size:12px}
+.slide .nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.slide .nav button{background:#0f6a43;border-color:#0f6a43;color:#fff}
+.slide .nav .back{background:#eee3cf;border-color:#eee3cf;color:#2a2117}
+.dots{color:#9a8a70;font-weight:800}
+.big{font-size:22px;font-weight:900;text-align:center;margin:6px 0 12px}
+.help{background:var(--gold);color:#221a00;border-color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.card{animation:none}}
 </style>
 </head>
@@ -70,7 +83,7 @@ button:disabled{opacity:.4;cursor:default}
 <header>
  <h1>Blackjack: mokykis skaičiuoti</h1>
  <div class="lv" id="lv">
-  <button data-l="1" class="on">1 · Su pagalba</button><button data-l="2">2 · Be skaičiaus</button><button data-l="3">3 · Pro</button>
+  <button class="help" id="helpB">Kaip tai veikia?</button><button data-l="1" class="on">1 · Su pagalba</button><button data-l="2">2 · Be skaičiaus</button><button data-l="3">3 · Pro</button>
  </div>
 </header>
 
@@ -144,7 +157,8 @@ function betPhase(msg=''){
  ctrl([1,2,4,8].map(u=>`<button class="chip c${u*UNIT}" data-u="${u}" ${u*UNIT>st.bank?'disabled':''} aria-label="Statyti ${u*UNIT} €">${u*UNIT}</button>`).join(''));
  const t=tc(),u=units(t);
  let h=msg+'<p><b>Statyk žetoną.</b></p>';
- if(st.lv===1)h+=`<p>Skaičius ${fmt(rc)}, liko ${deckStr()} kal. → tikrasis ${fmt(rc)} ÷ ${deckStr()} = <b>${fmt(t)}</b>. Statyk <b>${u*UNIT} €</b>.</p><p class="tip">Tikrasis ≤ +1 → 10 €, +2 → 20 €, +3 → 40 €, +4 ir daugiau → 80 €.</p>`;
+ const mean=t<0?'Liko daug mažų kortų, o tai gerai dileriui. Statyk mažiausiai.':t<=1?'Beveik lygu, kazino vis dar šiek tiek pranašesnis. Statyk mažiausiai.':'Kaladėje liko daug didelių kortų (10, J, Q, K, A), o tai gerai TAU. Statyk daugiau!';
+ if(st.lv===1)h+=`<p><b>Ką sako skaičius:</b> ${mean}</p><p class="tip">Skaičius ${fmt(rc)}, liko ${deckStr()} kal. → ${fmt(rc)} ÷ ${deckStr()} = tikrasis <b>${fmt(t)}</b> → statyk <b>${u*UNIT} €</b>.</p><p class="tip">Tikrasis ≤ +1 → 10 €, +2 → 20 €, +3 → 40 €, +4 ir daugiau → 80 €.</p>`;
  else if(st.lv===2)h+=`<p class="tip">Skaičiuok pats. Tikrasis ≤ +1 → 10 €, +2 → 20 €, +3 → 40 €, +4+ → 80 €.</p>`;
  if(st.n===0&&!msg)h='<p><b>Sveikas prie stalo!</b> Surink daugiau nei dileris, bet ne daugiau 21.</p><p>Kiekviena korta turi vertę: mažos <span class="tg p">+1</span>, vidutinės <span class="tg z">0</span>, didelės <span class="tg m">−1</span>. Sudėk jas visas. Kuo didesnė suma, tuo daugiau didelių kortų liko ir tuo daugiau verta statyti.</p><p><b>Pradžiai statyk 10 €.</b></p>';
  coach(h);
@@ -243,6 +257,22 @@ $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 document.querySelectorAll('#lv button').forEach(x=>x.classList.toggle('on',+x.dataset.l===st.lv));
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||phase!=='play'||busy)return;const k={h:'aH',s:'aS',d:'aD'}[e.key.toLowerCase()];if(k&&$(k))$(k).click()});
 betPhase();
+
+// ---------- PAAIŠKINIMAS ----------
+const ex=(rs,tags)=>`<div class="ex">${rs.map((r,i)=>{const c={r,s:S[i%4]},v=val(r);return `<div style="text-align:center">${cardH(c).replace(/<span class="t[^<]*<\/span>/,'')}${tags?`<span class="tg ${tcls(v)}">${fmt(v)}</span>`:''}</div>`}).join('')}</div>`;
+const SL=[
+ ['Kam skaičiuoti kortas?',`<p><b>Didelės kortos</b> (10, J, Q, K, A) padeda <b>tau</b>: dažniau gauni blackjack, o dileris dažniau perdega.</p><p><b>Mažos kortos</b> (2–6) padeda <b>dileriui</b>.</p><p>Jei žinai, kad kaladėje <b>liko daug didelių kortų</b>, verta statyti daugiau. Skaičiavimas tam ir yra: kad žinotum, ko liko.</p>`],
+ ['Kaip žinoti, ko liko?',`<p>Nereikia įsiminti kortų. Galvoje laikai <b>vieną skaičių</b> ir jį keiti su kiekviena matyta korta:</p>${ex(['2','5','6','8','9','K','A'],1)}<p><span class="tg p">+1</span> išėjo maža (bloga tau) korta, todėl likusios tapo geresnės.<br><span class="tg m">−1</span> išėjo didelė (gera tau) korta, todėl likusios tapo blogesnės.<br><span class="tg z">0</span> 7, 8, 9: nekreipk dėmesio.</p>`],
+ ['Pavyzdys',`<p>Ant stalo išėjo šios kortos:</p>${ex(['5','3','K','6','2'],1)}<div class="big">+1 +1 −1 +1 +1 = +3</div><p>Išėjo 4 mažos ir tik 1 didelė, vadinasi kaladėje <b>liko daugiau didelių</b>. Skaičius <b>+3</b> = gerai tau, statyk daugiau.</p><p>Jei skaičius būtų <b>−3</b>, būtų atvirkščiai: statyk mažiausiai.</p>`],
+ ['Ką daryti žaidime',`<p><b>1.</b> Kiekvieną matomą kortą (savo, dilerio) pridedi prie skaičiaus galvoje.</p><p><b>2.</b> Prieš statydamas žiūri: skaičius <b>didelis pliusas</b> → statai daugiau. <b>0 ar minusas</b> → statai mažiausiai.</p><p><b>3.</b> Ar imti, ar stovėti, sprendžia ne skaičius, o tavo ir dilerio kortos. Tai pataria mokytojas.</p><p><b>4.</b> Kai batas permaišomas, skaičius vėl 0.</p><p class="tip">Smulkmena: kuo daugiau kaladžių liko, tuo skaičius „silpnesnis“, todėl jis padalijamas iš kaladžių (tikrasis skaičius). 1 lygyje tai paskaičiuoja žaidimas.</p>`]
+];
+const intro=document.createElement('div');intro.className='intro';document.body.appendChild(intro);
+let si=0;
+function slide(){const [t,b]=SL[si];intro.innerHTML=`<div class="slide" role="dialog" aria-modal="true" aria-label="${t}"><h2>${t}</h2>${b}<div class="nav"><button class="back" id="iB" ${si?'':'style="visibility:hidden"'}>Atgal</button><span class="dots">${si+1} / ${SL.length}</span><button id="iN">${si<SL.length-1?'Toliau':'Žaisti!'}</button></div></div>`;
+ $('iB').onclick=()=>{si--;slide()};$('iN').onclick=()=>{if(si<SL.length-1){si++;slide()}else{intro.classList.remove('show');st.seen=1;save()}};$('iN').focus()}
+const openIntro=()=>{si=0;slide();intro.classList.add('show')};
+$('helpB').onclick=openIntro;
+if(!st.seen)openIntro();
 }
 </script>
 </body>
