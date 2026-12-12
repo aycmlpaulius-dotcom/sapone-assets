@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treadmind investuotojo video</title>
+<meta name="claude:search" content="Automatiškai grojamas animuotas investicinis pristatymas apie išmaniąsias padangas su dirbtiniu intelektu: jutikliai padangoje aptinka iškritusius dyglius, ledą, nusidėvėjusį protektorių ir kitas pavojingas situacijas. Tamsus naktinio žiemos kelio stilius, scenos keičiasi kaip video su subtitrais, valdymas pauzė, pirmyn, atgal. Panašu į startuolio pitch video arba demo day pristatymą.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1113;--bg2:#171a1d;--ink:#f1f3f4;--mute:#9aa4ad;--ice:#bfe6ff;--ice2:#6fc3f4;--hot:#ff4d2e;--line:#2a2f34}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+a{color:var(--ice)}
+button{font:inherit;color:inherit}
+#player{position:relative;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(120% 90% at 70% 110%,#1c2a35 0%,var(--bg) 60%)}
+.scene{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:4vw;padding:6vh max(5vw,16px) 150px;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.scene.on{opacity:1;visibility:visible}
+.txt{display:flex;flex-direction:column;gap:18px;transform:translateY(16px);transition:transform .9s .15s}
+.on .txt{transform:none}
+.kick{color:var(--ice2);font-weight:700;font-size:15px}
+.scene h2{font-size:clamp(32px,4.6vw,56px)}
+.scene p{margin:0;font-size:17px;color:#cfd6db;max-width:34em}
+.hot{color:var(--hot)}
+.pic{position:relative;height:100%;max-height:640px;display:flex;align-items:center;justify-content:center}
+.pic svg{width:100%;height:100%;max-height:600px}
+.big{font-size:clamp(64px,10vw,150px);font-weight:900;line-height:.9;letter-spacing:-.02em}
+.sub{position:absolute;left:0;right:0;bottom:78px;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
+.sub span{background:rgba(0,0,0,.72);padding:8px 14px;border-radius:6px;font-size:17px;max-width:900px;text-align:center}
+.bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:12px max(5vw,16px) 16px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.bar button{min-width:44px;height:44px;border:1px solid var(--line);background:#1b1f23;border-radius:22px;cursor:pointer;padding:0 14px}
+.bar button:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+#segs{flex:1;display:flex;gap:4px;align-items:center;height:44px;cursor:pointer}
+#segs div{flex:1;height:5px;border-radius:3px;background:#3a4047;overflow:hidden}
+#segs i{display:block;height:100%;width:0;background:var(--ice)}
+#clock{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;width:5.5em;text-align:end}
+.spin{animation:spin 2.4s linear infinite;transform-origin:center;transform-box:fill-box}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grow{transform-origin:left;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.2,.7,.2,1) .5s}
+.on .grow{transform:scaleX(1)}
+.fly{animation:fly 2.6s ease-in infinite}
+@keyframes fly{0%,40%{opacity:0;transform:translate(0,0)}45%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(260deg)}}
+.pulse{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.rows{display:flex;flex-direction:column;gap:12px;width:100%}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.row b{font-weight:700}
+.track{height:34px;background:#20252a;border-radius:4px;position:relative;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--ice2);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#04121c;font-style:normal;font-weight:800;white-space:nowrap}
+.track i.h{background:var(--hot);color:#fff}
+.grid6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;opacity:0;transform:translateY(10px);transition:.6s}
+.on .card{opacity:1;transform:none}
+.card svg{flex:none;width:34px;height:34px}
+.card b{display:block;font-size:16px}
+.card span{font-size:14px;color:var(--mute);line-height:1.4}
+.steps{display:flex;flex-direction:column;gap:14px;width:100%}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.step .n{width:52px;height:52px;border-radius:50%;background:var(--ice);color:#06131b;font-weight:900;display:grid;place-items:center;font-size:20px}
+.step b{font-size:18px}.step span{display:block;color:var(--mute);font-size:15px;line-height:1.45}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500}
+td.y{color:var(--ice)}td.n{color:#5d666f}
+tr.us td{background:#13232e}
+.hud{background:#0a0c0e;border:1px solid #2b3238;border-radius:22px;padding:20px;width:100%;max-width:560px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.alert{border-left:4px solid var(--ice2);background:#14191d;padding:10px 12px;border-radius:6px;margin-bottom:10px;font-size:14px;line-height:1.35;opacity:0;transform:translateX(14px);transition:.6s}
+.alert.h{border-color:var(--hot)}
+.on .alert{opacity:1;transform:none}
+.alert b{display:block;font-size:15px}
+.money{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
+.money div{background:var(--bg2);border-radius:10px;padding:16px;border:1px solid var(--line)}
+.money b{display:block;font-size:30px;font-weight:900;color:var(--ice)}
+.money span{font-size:14px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+#start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,10,12,.55);z-index:5;border:0;cursor:pointer;width:100%}
+#start span{background:var(--ice);color:#06131b;font-weight:800;font-size:20px;padding:16px 28px;border-radius:40px}
+#start[hidden]{display:none}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.notes{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.notes h2{font-size:clamp(28px,3vw,40px);margin-bottom:16px}
+.notes h3{font-size:19px;margin:22px 0 8px}
+.notes ul{margin:0;padding-left:20px}.notes li{margin-bottom:8px;color:#cfd6db}
+@media(max-width:820px){
+ .scene{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:start;padding-top:28px;gap:14px}
+ .scene p{font-size:15px}
+ .pic{max-height:46vh}
+ .row{grid-template-columns:7em minmax(0,1fr);font-size:13px}
+ .grid6{grid-template-columns:minmax(0,1fr)}
+ .card:nth-child(n+5){display:none}
+ .dense p{display:none}
+ .card span{display:none}
+ .card{padding:10px 12px}
+ th,td{padding:6px 4px;font-size:13px}
+ .hud{grid-template-columns:96px minmax(0,1fr);padding:14px;gap:12px}
+ .notes{grid-template-columns:minmax(0,1fr)}
+ .sub span{font-size:14px}
+ .hide-s{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="player" aria-label="Investuotojo video">
+
+<!-- 1 -->
+<div class="scene" data-t="8" data-s="Įsivaizduokite: padanga, kuri pati pasako, kad su ja kažkas negerai – dar prieš jums paslystant.">
+ <div class="txt">
+  <div class="kick">Treadmind · pre-seed pristatymas · 2026 m. gruodis</div>
+  <h1 style="font-size:clamp(44px,7vw,96px)">Padanga, kuri jaučia kelią.</h1>
+  <p>Jutikliai padangos viduje + dirbtinis intelektas automobilyje. Aptinka iškritusius dyglius, ledą, dylantį protektorių ir pavojų – kol dar nevėlu.</p>
+ </div>
+ <div class="pic"><svg viewBox="0 0 400 400" data-tire="big"></svg></div>
+</div>
+
+<!-- 2 -->
+<div class="scene" data-t="9" data-s="Padangos – vienintelė automobilio dalis, liečianti kelią. Ir mes beveik nieko apie jas nežinome realiu laiku.">
+ <div class="txt">
+  <div class="kick">Problema</div>
+  <h2>Vienintelis kontaktas su keliu – delno dydžio. Ir jis aklas.</h2>
+  <p>Šiandieninis TPMS žino tik slėgį. Jis nežino, ar liko dyglių, kiek protektoriaus, ar po ratu – juodas ledas.</p>
+ </div>
+ <div class="pic" style="flex-direction:column;align-items:flex-start;gap:28px">
+  <div><div class="big hot">646</div><div>žuvusieji JAV per metus avarijose, susijusiose su padangomis (NHTSA, 2023)</div></div>
+  <div><div class="big" style="color:var(--ice)">1 300+</div><div>žūsta kasmet JAV ant snieguoto, pažliugusio ar apledėjusio kelio, dar ~117 000 sužeidžiami (FHWA)</div></div>
+ </div>
+</div>
+
+<!-- 3 -->
+<div class="scene" data-t="10" data-s="Lietuvoje ir Skandinavijoje dygliuotos padangos – norma. Bet dygliai iškrenta, ir vairuotojas to nemato, kol nepaslysta.">
+ <div class="txt">
+  <div class="kick">Žiemos skausmas Nr. 1</div>
+  <h2>Dygliai iškrenta. Niekas to nepastebi.</h2>
+  <p>Agresyvus įvažinėjimas, greitis, sausas asfaltas – dygliai išstumiami. Gamintojai rekomenduoja 500–1 000 km švelnų įvažinėjimą, nes kitaip dygliai „neįsitvirtina“. Šiandien vienintelis būdas patikrinti – atsiklaupti ir suskaičiuoti.</p>
+ </div>
+ <div class="pic"><svg viewBox="0 0 400 400" data-tire="studs"></svg></div>
+</div>
+
+<!-- 4 -->
+<div class="scene" data-t="9" data-s="Protektorius dyla nepastebimai. O stabdymo kelias šlapiame kelyje ilgėja dešimtimis metrų.">
+ <div class="txt">
+  <div class="kick">Skausmas Nr. 2 · protektorius</div>
+  <h2>Legalu ≠ saugu.</h2>
+  <p>Lietuvoje žieminėms padangoms minimumas – 3 mm, vasarinėms – 1,6 mm. Continental bandymas šlapiame kelyje: su 3 mm protektoriumi stabdymo kelias 124 m, ties legaliu minimumu – 155 m.</p>
+ </div>
+ <div class="pic"><div class="rows">
+  <div class="row"><b>Nauja padanga</b><div class="track"><i class="grow" style="width:55%">~ greičiausias</i></div></div>
+  <div class="row"><b>3 mm</b><div class="track"><i class="grow" style="width:80%">124 m</i></div></div>
+  <div class="row"><b>1,6 mm</b><div class="track"><i class="grow h" style="width:100%">155 m · +31 m</i></div></div>
+  <div class="note">Šlapias kelias, stabdymas iki sustojimo. Šaltinis: Continental spaudos pranešimas (2019), skirtingi bandymai duoda skirtingus skaičius.</div>
+ </div></div>
+</div>
+
+<!-- 5 -->
+<div class="scene" data-t="9" data-s="Juodas ledas. Kelias atrodo tiesiog šlapias – bet sukibimas nukrenta kelis kartus.">
+ <div class="txt">
+  <div class="kick">Skausmas Nr. 3 · ledas</div>
+  <h2>Juodas ledas nematomas. Jį galima pajausti.</h2>
+  <p>Padanga per kontaktą „girdi“ ir jaučia paviršių: vibracijos spektras, temperatūra, slydimo mikro-signalai. AI paverčia tai sukibimo įverčiu µ – ir perspėja, kol dar važiuojate tiesiai.</p>
+ </div>
+ <div class="pic"><svg viewBox="0 0 500 360" id="ice"></svg></div>
+</div>
+
+<!-- 6 -->
+<div class="scene dense" data-t="11" data-s="Ir tai ne viskas. Padanga mato daug situacijų, kurios šiandien baigiasi avarija, stovėjimu pakelėje ar bauda.">
+ <div class="txt">
+  <div class="kick">Ką dar pagauna</div>
+  <h2>Šeši dalykai, kurie šiandien baigiasi pakelėje.</h2>
+  <p>Kiekvienas iš jų turi aiškų signalą padangos viduje – tereikia jį išgirsti.</p>
+ </div>
+ <div class="pic"><div class="grid6" id="cards"></div></div>
+</div>
+
+<!-- 7 -->
+<div class="scene" data-t="10" data-s="Sprendimas: mažas modulis, priklijuotas padangos viduje, ir AI, kuris supranta, ką jis jaučia.">
+ <div class="txt">
+  <div class="kick">Sprendimas</div>
+  <h2>12 gramų modulis + AI, kuris klauso kiekvieno apsisukimo.</h2>
+  <p>Modulis klijuojamas ant padangos vidinio sluoksnio: akselerometras, mikrofonas / pjezo jutiklis, temperatūra, slėgis. Bluetooth LE į automobilį ar telefoną. Tinka bet kuriai padangai – ne tik naujoms.</p>
+ </div>
+ <div class="pic"><svg viewBox="0 0 420 400" id="xsec"></svg></div>
+</div>
+
+<!-- 8 -->
+<div class="scene" data-t="11" data-s="Kiekvienas dyglys, palietęs kelią, palieka mikro-smūgį. Trūksta smūgio – trūksta dyglio. Mes juos suskaičiuojame.">
+ <div class="txt">
+  <div class="kick">Kaip veikia</div>
+  <h2>Kiekvienas dyglys turi savo „parašą“.</h2>
+  <div class="steps">
+   <div class="step"><div class="n">1</div><div><b>Jaučia</b><span>Kontakto zonos vibracija 1 000+ kartų per apsisukimą.</span></div></div>
+   <div class="step"><div class="n">2</div><div><b>Supranta</b><span>AI modelis atpažįsta dyglių smūgius, protektoriaus gylį, paviršiaus tipą.</span></div></div>
+   <div class="step"><div class="n">3</div><div><b>Dalijasi</b><span>Anonimiški ledo taškai – į bendrą žemėlapį kitiems vairuotojams.</span></div></div>
+  </div>
+ </div>
+ <div class="pic"><svg viewBox="0 0 520 300" id="wave"></svg></div>
+</div>
+
+<!-- 9 -->
+<div class="scene" data-t="10" data-s="Vairuotojas mato tik tai, kas svarbu. Konkrečiai, kuris ratas, kas negerai, ir ką daryti.">
+ <div class="txt">
+  <div class="kick">Produktas</div>
+  <h2>Ne grafikai. Aiškūs perspėjimai.</h2>
+  <p>Programėlė telefone arba automobilio ekrane; autoparkams – valdymo pultas visiems vilkikams.</p>
+ </div>
+ <div class="pic"><div class="hud">
+  <svg viewBox="0 0 120 220" id="car"></svg>
+  <div>
+   <div class="alert h"><b>Kairė priekinė: −14 dyglių</b>Liko 82 iš 96 (−15 %). Sukibimas ant ledo mažėja. Rekomenduojama patikrinti.</div>
+   <div class="alert" style="transition-delay:.4s"><b>Galimas ledas po 400 m</b>3 automobiliai užfiksavo µ &lt; 0,15 prieš 6 min.</div>
+   <div class="alert" style="transition-delay:.8s"><b>Protektorius 3,4 mm</b>Iki žiemos minimumo (3 mm) ~1 800 km.</div>
+  </div>
+ </div></div>
+</div>
+
+<!-- 10 -->
+<div class="scene" data-t="10" data-s="Rinka didelė ir auga. Bet svarbiausia – niekas nesprendžia žiemos ir dyglių problemos.">
+ <div class="txt">
+  <div class="kick">Rinka</div>
+  <h2>Prijungtų padangų rinka – ~$18,5 mlrd. ir auga beveik trigubai.</h2>
+  <p>Vertinimai labai skiriasi pagal apibrėžimą (nuo $1,8 mlrd. iki $106 mlrd.). Remiamės konservatyvesniais.</p>
+ </div>
+ <div class="pic"><div class="rows">
+  <div class="row"><b>Prijungtos padangos 2025</b><div class="track"><i class="grow" style="width:34%">$18,5B</i></div></div>
+  <div class="row"><b>… 2035</b><div class="track"><i class="grow" style="width:100%">$54,2B</i></div></div>
+  <div class="row"><b>TPMS 2025</b><div class="track"><i class="grow" style="width:16%">$8,9B</i></div></div>
+  <div class="row"><b>TPMS 2034</b><div class="track"><i class="grow" style="width:45%">$24,2B</i></div></div>
+  <div class="note">Šaltiniai: Radial Insights per Aftermarket News; GMI (TPMS). Išankstinės prognozės, ne faktas.</div>
+ </div></div>
+</div>
+
+<!-- 11 -->
+<div class="scene dense" data-t="11" data-s="Didieji žaidėjai jau čia – ir tai gerai, nes jie įrodo, kad rinka egzistuoja. Bet jie žiūri ne ten, kur mes.">
+ <div class="txt">
+  <div class="kick">Konkurencija</div>
+  <h2>Gamintojai daro išmanias padangas. Niekas nedaro išmanios žiemos.</h2>
+  <p>Pirelli ir Goodyear jutiklius deda į savo naujas padangas. NIRA (VW grupė) vertina sukibimą be jutiklių. Mūsų nišа – bet kuri padanga, dygliai ir Šiaurės žiema.</p>
+ </div>
+ <div class="pic" style="overflow-x:auto"><table>
+  <thead><tr><th></th><th>Jutiklis padangoje</th><th>Bet kuri padanga</th><th>Dyglių kontrolė</th><th class="hide-s">Ledo žemėlapis</th></tr></thead>
+  <tbody>
+   <tr><td>Pirelli Cyber Tyre</td><td class="y">Taip</td><td class="n">Tik Pirelli</td><td class="n">Ne</td><td class="n hide-s">V2X planai</td></tr>
+   <tr><td>Goodyear SightLine</td><td class="y">Taip</td><td class="n">Tik Goodyear</td><td class="n">Ne</td><td class="n hide-s">Ne</td></tr>
+   <tr><td>NIRA Dynamics</td><td class="n">Ne (programinė)</td><td class="y">Taip</td><td class="n">Ne</td><td class="y hide-s">Taip</td></tr>
+   <tr><td>Tactile Mobility</td><td class="n">Iš dalies</td><td class="y">Taip</td><td class="n">Ne</td><td class="y hide-s">Taip</td></tr>
+   <tr class="us"><td><b>Treadmind</b></td><td class="y">Taip</td><td class="y">Taip</td><td class="y"><b>Taip</b></td><td class="y hide-s">Taip</td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- 12 -->
+<div class="scene" data-t="10" data-s="Pinigai ateina iš trijų pusių: autoparkai, draudikai ir kelių prižiūrėtojai.">
+ <div class="txt">
+  <div class="kick">Verslo modelis</div>
+  <h2>Įranga kartą. Prenumerata kas mėnesį. Duomenys – papildomai.</h2>
+  <p>Kainos – mūsų planas, dar netikrintas su klientais. Kelių duomenų paklausa jau įrodyta: NIRA parduoda žiemos kelių įžvalgas Latvijos valstybiniams keliams ir Švedijos Trafikverket.</p>
+ </div>
+ <div class="pic"><div class="money">
+  <div><b>~€35</b><span>modulis vienam ratui (planas)</span></div>
+  <div><b>€4–9</b><span>SaaS per transporto priemonę / mėn. autoparkams (planas)</span></div>
+  <div><b>Draudikai</b><span>nuolaidos už patikrintas padangas, mažiau žalų</span></div>
+  <div><b>Keliai</b><span>ledo ir duobių žemėlapis kelių prižiūrėtojams</span></div>
+ </div></div>
+</div>
+
+<!-- 13 -->
+<div class="scene" data-t="10" data-s="Pradedame ten, kur skauda labiausiai: Lietuvos krovininis transportas ir žiema.">
+ <div class="txt">
+  <div class="kick">Startas Lietuvoje</div>
+  <h2>Lietuva – idealus bandymų poligonas.</h2>
+  <p>Žieminės padangos privalomos nuo lapkričio 10 iki kovo 31, dygliai leidžiami ~lapkričio 1 – balandžio 10. Vien Girteka valdo ~6 500 vilkikų. Daugybė atšilimų ir užšalimų per sezoną – idealūs duomenys AI mokymui.</p>
+ </div>
+ <div class="pic"><div class="steps">
+  <div class="step"><div class="n">Q1</div><div><b>Prototipas</b><span>Dyglių skaičiavimo bandymai stende ir 10 automobilių.</span></div></div>
+  <div class="step"><div class="n">Q2</div><div><b>Pilotas su autoparku</b><span>50 vilkikų, priekabų ratų tvirtinimas ir protektorius.</span></div></div>
+  <div class="step"><div class="n">Q4</div><div><b>Pirmoji žiema</b><span>500 automobilių, pirmasis Vilniaus–Kauno ledo žemėlapis.</span></div></div>
+  <div class="step"><div class="n">+1</div><div><b>Šiaurė</b><span>Latvija, Estija, Suomija, Švedija, Norvegija.</span></div></div>
+ </div></div>
+</div>
+
+<!-- 14 -->
+<div class="scene dense" data-t="10" data-s="Sąžiningai apie rizikas. Investuotojas turi jas žinoti iš anksto.">
+ <div class="txt">
+  <div class="kick">Rizikos</div>
+  <h2>Ką turime įrodyti pirmiausia.</h2>
+  <p>Didžiausia rizika – techninė: ar dyglių smūgius galima patikimai atskirti nuo kelio triukšmo. Tai pirmo etapo tikslas.</p>
+ </div>
+ <div class="pic"><div class="grid6" id="risks"></div></div>
+</div>
+
+<!-- 15 -->
+<div class="scene" data-t="11" data-s="Ieškome partnerio, kuris padės padangai pajausti kelią. Ačiū.">
+ <div class="txt">
+  <div class="kick">Prašymas</div>
+  <h2>€750 000 pre-seed – 18 mėnesių iki įrodytos žiemos.</h2>
+  <p>Suma – pavyzdinis siūlymas pokalbiui. Tikslas: veikiantis prototipas, pilotas su autoparku ir pirmieji mokantys klientai.</p>
+ </div>
+ <div class="pic"><div class="rows" style="max-width:520px">
+  <div class="row"><b>Inžinerija</b><div class="track"><i class="grow" style="width:100%">45 %</i></div></div>
+  <div class="row"><b>AI ir duomenys</b><div class="track"><i class="grow" style="width:56%">25 %</i></div></div>
+  <div class="row"><b>Pilotai</b><div class="track"><i class="grow" style="width:33%">15 %</i></div></div>
+  <div class="row"><b>Sertifikavimas, IP</b><div class="track"><i class="grow" style="width:33%">15 %</i></div></div>
+  <div style="margin-top:20px"><svg viewBox="0 0 400 400" data-tire="end" style="width:150px;height:150px"></svg></div>
+ </div></div>
+</div>
+
+<div class="sub"><span id="subt"></span></div>
+<div class="bar">
+ <button id="prev" aria-label="Atgal">‹</button>
+ <button id="play" aria-label="Pauzė">❚❚</button>
+ <button id="next" aria-label="Pirmyn">›</button>
+ <div id="segs" role="slider" aria-label="Scenos" tabindex="0"></div>
+ <div id="clock">0:00</div>
+</div>
+<button id="start" aria-label="Paleisti video"><span>▶ Paleisti</span></button>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+ <div class="notes">
+  <div>
+   <h2>Tyrimo užrašai</h2>
+   <h3>Problema – skaičiai</h3>
+   <ul>
+    <li>NHTSA: 2023 m. JAV 646 žuvo avarijose, susijusiose su padangomis (2017 m. – 738). Nepriklausomi tyrėjai teigia, kad ilgai buvo smarkiai nepakankamai skaičiuojama.</li>
+    <li>FHWA: 24 % su oru susijusių avarijų JAV įvyksta ant snieguoto, pažliugusio ar apledėjusio kelio; per metus žūsta 1 300+, sužeidžiama ~116 800.</li>
+    <li>JK greitkeliai: su padangomis susijusių incidentų nuo 5 934 (2021) iki 7 762 (2023).</li>
+    <li>Vilkikų ratų atsiskyrimas (Ontarijas): 65 % atvejų – ratų tvirtinimo veržlės, 83 % – neseniai remontuotas ratas. JK TRL: 150–400 nukritusių ratų per metus.</li>
+    <li>ADAC TruckService (senesni duomenys, 2012): 26,8 % sunkvežimių gedimų – padangos.</li>
+    <li>ES: padangų dulkės – ~450 000 t mikroplastiko per metus. Euro 7 nuo 2028 m. riboja padangų dilimą – dar viena priežastis jį matuoti.</li>
+   </ul>
+   <h3>Lietuva</h3>
+   <ul>
+    <li>Žieminės padangos privalomos ~lapkričio 10 – kovo 31; dygliuotos leidžiamos ~lapkričio 1 – balandžio 10 (šaltiniai skiriasi viena diena, tikrinti KET).</li>
+    <li>Minimalus protektorius: žieminėms 3 mm, vasarinėms 1,6 mm. Bauda 50–100 €.</li>
+    <li>2025 m. 43 % mirtinų eismo įvykių – nuvažiavimai nuo kelio ir priešpriešiniai susidūrimai (SUMIN).</li>
+   </ul>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Konkurentai</h3>
+   <ul>
+    <li><b>Pirelli Cyber Tyre</b> – 13 g BLE jutiklis padangoje; Aston Martin integruoja kartu su Bosch Engineering (2025).</li>
+    <li><b>Goodyear SightLine</b> – autoparkams; tikslas iki 2027 m. visose naujose padangose.</li>
+    <li><b>NIRA Dynamics</b> (VW grupė) – sukibimo vertinimas be papildomų jutiklių; Road Surface Alerts su Bosch (2025), paslaugos Latvijos keliams ir Trafikverket.</li>
+    <li><b>Tactile Mobility</b> (Izraelis) – AI iš automobilio jutiklių, dirba su Porsche.</li>
+   </ul>
+   <h3>Rinka</h3>
+   <ul>
+    <li>Vertinimai 2025 m. svyruoja nuo $1,8 mlrd. (Fact.MR) iki $106 mlrd. (Mordor) – priklauso nuo apibrėžimo.</li>
+    <li>Prijungtos padangos: $18,5 mlrd. (2025) → $54,2 mlrd. (2035), Radial Insights.</li>
+    <li>TPMS: $8,9 mlrd. (2025) → $24,2 mlrd. (2034), GMI.</li>
+   </ul>
+   <h3>Ko dar nežinome</h3>
+   <ul>
+    <li>Nėra viešų duomenų, kiek dyglių vidutiniškai iškrenta per sezoną – tai pirmas dalykas, kurį verta išmatuoti patiems.</li>
+    <li>Kainos ir €750 000 suma – planas pokalbiui, ne patikrinti skaičiai.</li>
+    <li>Dyglių aptikimas pagal smūgius – hipotezė, kurią reikia įrodyti prototipu.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const ICE='#bfe6ff',HOT='#ff4d2e';
+
+function tire(svg,mode){
+ const blocks=Array.from({length:36},(_,i)=>`<rect x="194" y="22" width="12" height="26" rx="2" fill="#2c3238" transform="rotate(${i*10} 200 200)"/>`).join('');
+ const lost=[3,9,17,26];
+ const studs=mode==='big'?'':Array.from({length:32},(_,i)=>lost.includes(i)&&mode==='studs'?'':`<circle cx="200" cy="34" r="4.5" fill="${ICE}" transform="rotate(${i*11.25} 200 200)"/>`).join('');
+ const sensor=mode==='big'||mode==='end'?`<rect x="188" y="62" width="24" height="14" rx="3" fill="${HOT}"/>`:'';
+ svg.innerHTML=`<defs><radialGradient id="rg${mode}" cx=".4" cy=".35"><stop offset="0" stop-color="#3a4148"/><stop offset="1" stop-color="#141719"/></radialGradient>
+ <linearGradient id="rim${mode}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6eaee"/><stop offset="1" stop-color="#7c868f"/></linearGradient></defs>
+ <ellipse cx="200" cy="388" rx="150" ry="10" fill="#000" opacity=".45"/>
+ <g class="spin"><circle cx="200" cy="200" r="182" fill="url(#rg${mode})"/>${blocks}${studs}
+ <circle cx="200" cy="200" r="118" fill="#101214"/><circle cx="200" cy="200" r="104" fill="url(#rim${mode})"/>
+ ${Array.from({length:5},(_,i)=>`<path d="M200 200 L190 110 Q200 100 210 110 Z" fill="#59636c" transform="rotate(${i*72} 200 200)"/>`).join('')}
+ <circle cx="200" cy="200" r="26" fill="#3b434a"/>${sensor}</g>
+ ${mode==='studs'?[[-120,-90],[140,-60],[110,120],[-90,140]].map((d,i)=>`<circle cx="200" cy="30" r="5" fill="${HOT}" class="fly" style="--dx:${d[0]}px;--dy:${d[1]}px;animation-delay:${i*.6}s;transform-box:fill-box"/>`).join('')+
+ `<circle cx="200" cy="200" r="40" fill="#ff4d2e"/><text x="200" y="208" text-anchor="middle" fill="#fff" font-size="28" font-weight="900">−4</text>`:''}`;
+ if(mode==='studs'){svg.querySelector('.spin').style.animationDuration='6s'}
+}
+document.querySelectorAll('[data-tire]').forEach(s=>tire(s,s.dataset.tire));
+
+// ice scene
+document.getElementById('ice').innerHTML=`
+<defs><linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2126"/><stop offset="1" stop-color="#2a3036"/></linearGradient>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#bfe6ff" stop-opacity="0"/><stop offset=".5" stop-color="#bfe6ff" stop-opacity=".55"/><stop offset="1" stop-color="#bfe6ff" stop-opacity="0"/></linearGradient></defs>
+<path d="M210 20 L290 20 L500 300 L0 300 Z" fill="url(#road)"/>
+<path d="M248 24 L252 24 L254 300 L246 300Z" fill="#e8e8e8" opacity=".5" stroke-dasharray="6 10"/>
+<path d="M232 70 L280 70 L330 140 L190 140 Z" fill="url(#gl)" class="pulse"/>
+<text x="345" y="110" fill="${ICE}" font-size="16" font-weight="700">juodas ledas · 400 m</text>
+<g transform="translate(200 210)"><rect x="0" y="0" width="100" height="70" rx="16" fill="#e9edf0"/><rect x="12" y="8" width="76" height="22" rx="6" fill="#2a3a46"/>
+<rect x="-8" y="44" width="16" height="26" rx="4" fill="#111"/><rect x="92" y="44" width="16" height="26" rx="4" fill="#111"/></g>
+<g transform="translate(20 316)"><text x="0" y="0" fill="#9aa4ad" font-size="14">Sukibimas µ</text>
+<rect x="100" y="-12" width="360" height="14" rx="7" fill="#20252a"/>
+<rect x="100" y="-12" width="360" height="14" rx="7" fill="${ICE}" style="transform-origin:100px 0;animation:mu 4s ease-in-out infinite"/>
+<text x="460" y="22" text-anchor="end" fill="${HOT}" font-size="14" font-weight="700">0,8 sausas → 0,1 ledas</text></g>
+<style>@keyframes mu{0%,30%{transform:scaleX(.85)}60%,90%{transform:scaleX(.12);fill:${HOT}}100%{transform:scaleX(.85)}}</style>`;
+
+// cards
+const ic={
+ nut:'<circle cx="17" cy="17" r="13" fill="none" stroke="#bfe6ff" stroke-width="3"/><circle cx="17" cy="17" r="4" fill="#ff4d2e"/>',
+ drop:'<path d="M17 4 C26 16 28 20 28 23 A11 11 0 0 1 6 23 C6 20 8 16 17 4Z" fill="#bfe6ff"/>',
+ heat:'<rect x="13" y="3" width="8" height="21" rx="4" fill="none" stroke="#bfe6ff" stroke-width="3"/><circle cx="17" cy="26" r="6" fill="#ff4d2e"/>',
+ bump:'<path d="M3 26 Q17 2 31 26Z" fill="#bfe6ff"/><circle cx="17" cy="20" r="3" fill="#ff4d2e"/>',
+ wave:'<path d="M2 14 Q9 6 17 14 T32 14 M2 24 Q9 16 17 24 T32 24" fill="none" stroke="#bfe6ff" stroke-width="3"/>',
+ cal:'<rect x="4" y="6" width="26" height="24" rx="3" fill="none" stroke="#bfe6ff" stroke-width="3"/><path d="M4 13 H30" stroke="#bfe6ff" stroke-width="3"/><circle cx="23" cy="22" r="3" fill="#ff4d2e"/>',
+ lab:'<path d="M12 4 V14 L4 30 H30 L22 14 V4" fill="none" stroke="#bfe6ff" stroke-width="3"/>',
+ shield:'<path d="M17 3 L30 8 V17 C30 25 24 30 17 32 C10 30 4 25 4 17 V8Z" fill="none" stroke="#bfe6ff" stroke-width="3"/>',
+ bat:'<rect x="4" y="10" width="24" height="14" rx="3" fill="none" stroke="#bfe6ff" stroke-width="3"/><rect x="28" y="14" width="3" height="6" fill="#bfe6ff"/><rect x="8" y="14" width="7" height="6" fill="#ff4d2e"/>',
+ big:'<rect x="4" y="14" width="8" height="16" fill="#bfe6ff"/><rect x="14" y="8" width="8" height="22" fill="#bfe6ff"/><rect x="24" y="3" width="8" height="27" fill="#ff4d2e"/>'
+};
+const card=(k,t,s,d)=>`<div class="card" style="transition-delay:${d}s"><svg viewBox="0 0 34 34">${ic[k]}</svg><div><b>${t}</b><span>${s}</span></div></div>`;
+document.getElementById('cards').innerHTML=[
+ ['nut','Atsilaisvinę ratų varžtai','Ratas pradeda „klibėti“ – vibracijos signalas pasikeičia gerokai prieš nukrentant ratui.'],
+ ['drop','Lėtas oro nuotėkis','Prognozė: „slėgis kris žemiau normos po ~2 dienų“, o ne lemputė, kai jau vėlu.'],
+ ['heat','Perkaitimas','Vilkikų ir priekabų ratai, užstrigę stabdžiai – temperatūra kyla prieš sprogimą.'],
+ ['bump','Smūgis į duobę','Užfiksuoja smūgį ir perspėja apie galimą šoninės sienelės pažeidimą ar išsipūtimą.'],
+ ['wave','Akvaplanavimas','Vandens sluoksnis kontakto zonoje – perspėjimas sumažinti greitį.'],
+ ['cal','Netinkamos padangos sezonui','Primena, kada keisti, ir apsaugo nuo 50–100 € baudos.']
+].map((c,i)=>card(c[0],c[1],c[2],.2+i*.15)).join('');
+document.getElementById('risks').innerHTML=[
+ ['lab','Signalas ir triukšmas','Ar AI atskirs dyglio smūgį nuo žvyro ir duobių? Spręs prototipas ir stendo bandymai.'],
+ ['bat','Baterija ir ištvermė','Modulis turi išgyventi padangos gyvenimą: –30 °C, smūgiai, balansavimas.'],
+ ['big','Dideli žaidėjai','Pirelli, Goodyear, Bosch gali įeiti į nišą. Mūsų gynyba – žiemos duomenys ir bet kuri padanga.'],
+ ['shield','Duomenų privatumas','Vietos duomenys tik anonimizuoti, pagal BDAR.']
+].map((c,i)=>card(c[0],c[1],c[2],.2+i*.15)).join('');
+
+// cross-section
+document.getElementById('xsec').innerHTML=`
+<path d="M60 120 Q60 60 120 60 L300 60 Q360 60 360 120 L360 300 Q360 340 320 340 L290 340 L290 290 L130 290 L130 340 L100 340 Q60 340 60 300Z" fill="#23282d"/>
+${Array.from({length:7},(_,i)=>`<rect x="${78+i*40}" y="40" width="26" height="26" rx="3" fill="#2f363c"/><circle cx="${91+i*40}" cy="38" r="5" fill="${ICE}"/>`).join('')}
+<path d="M90 120 Q90 90 120 90 L300 90 Q330 90 330 120 L330 290 L90 290Z" fill="#0f1113"/>
+<rect x="176" y="92" width="68" height="30" rx="6" fill="${HOT}"/>
+<text x="210" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">MODULIS</text>
+<g font-size="14" fill="${ICE}" font-weight="700">
+<path d="M244 107 L390 150" stroke="${ICE}" stroke-width="1.5"/><text x="300" y="175" text-anchor="start">akselerometras</text>
+<text x="300" y="195">pjezo / mikrofonas</text><text x="300" y="215">temperatūra, slėgis</text><text x="300" y="235">BLE, 5+ m. baterija*</text>
+<path d="M91 34 L40 10" stroke="${ICE}" stroke-width="1.5"/><text x="0" y="10" text-anchor="start">dyglys</text></g>
+<text x="210" y="380" text-anchor="middle" font-size="13" fill="#9aa4ad">* inžinerinis tikslas, dar neįrodytas</text>`;
+
+// waveform
+{
+ const w=document.getElementById('wave');
+ let pts=[],miss=[];
+ for(let i=0;i<=520;i+=4){let y=150+Math.sin(i*.31)*6+Math.sin(i*.07)*4;pts.push([i,y])}
+ const spikes=[];
+ for(let k=0;k<12;k++){const x=30+k*40;const lostK=k===4||k===9;if(lostK){miss.push(x);continue}spikes.push(x)}
+ let d='M0 150';
+ pts.forEach(([x,y])=>{const s=spikes.find(sx=>Math.abs(sx-x)<3);d+=s?` L${x} ${y-80} L${x+3} ${y+50}`:` L${x} ${y}`});
+ w.innerHTML=`<rect width="520" height="300" fill="#0b0d0f" rx="12"/>
+ <path d="${d}" fill="none" stroke="${ICE}" stroke-width="2" stroke-dasharray="2600" stroke-dashoffset="2600" style="animation:draw 3s ease-out forwards"/>
+ ${miss.map(x=>`<g class="pulse"><rect x="${x-12}" y="50" width="24" height="200" rx="6" fill="${HOT}" opacity=".22"/><text x="${x}" y="276" text-anchor="middle" fill="${HOT}" font-size="13" font-weight="800">trūksta</text></g>`).join('')}
+ <text x="16" y="28" fill="#9aa4ad" font-size="13">Vienas rato apsisukimas · dyglių smūgiai (iliustracija)</text>
+ <style>@keyframes draw{to{stroke-dashoffset:0}}</style>`;
+}
+
+// car top view
+document.getElementById('car').innerHTML=`
+<rect x="25" y="20" width="70" height="180" rx="26" fill="#e9edf0"/><rect x="33" y="55" width="54" height="36" rx="8" fill="#2a3a46"/><rect x="33" y="140" width="54" height="26" rx="8" fill="#2a3a46"/>
+<rect x="8" y="40" width="18" height="40" rx="5" fill="${HOT}" class="pulse"/><rect x="94" y="40" width="18" height="40" rx="5" fill="${ICE}"/>
+<rect x="8" y="145" width="18" height="40" rx="5" fill="${ICE}"/><rect x="94" y="145" width="18" height="40" rx="5" fill="${ICE}"/>
+<text x="60" y="216" text-anchor="middle" font-size="12" fill="#9aa4ad">82/96 · 96 · 95 · 96</text>`;
+
+// player
+const sc=[...document.querySelectorAll('.scene')];
+const segs=document.getElementById('segs'),sub=document.getElementById('subt'),clk=document.getElementById('clock'),pb=document.getElementById('play'),st=document.getElementById('start');
+segs.innerHTML=sc.map(()=> '<div><i></i></div>').join('');
+const bars=[...segs.querySelectorAll('i')];
+const dur=sc.map(s=>+s.dataset.t*1000),total=dur.reduce((a,b)=>a+b,0);
+let cur=0,el=0,playing=false,last=0;
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function show(i){
+ cur=Math.max(0,Math.min(sc.length-1,i));el=0;
+ sc.forEach((s,k)=>s.classList.toggle('on',k===cur));
+ // restart CSS animations inside the scene
+ sc[cur].querySelectorAll('svg [style*="animation"]').forEach(n=>{const a=n.style.animation;n.style.animation='none';n.getBoundingClientRect();n.style.animation=a});
+ sub.textContent=sc[cur].dataset.s;
+ paint();
+}
+function paint(){
+ bars.forEach((b,k)=>b.style.width=(k<cur?100:k>cur?0:Math.min(100,el/dur[cur]*100))+'%');
+ const before=dur.slice(0,cur).reduce((a,b)=>a+b,0);
+ clk.textContent=fmt(before+el)+' / '+fmt(total);
+}
+function tick(t){
+ if(playing){el+=t-last;if(el>=dur[cur]){if(cur<sc.length-1)show(cur+1);else{el=dur[cur];setPlay(false)}}paint()}
+ last=t;requestAnimationFrame(tick);
+}
+function setPlay(p){playing=p;pb.textContent=p?'❚❚':'▶';pb.setAttribute('aria-label',p?'Pauzė':'Groti');if(p&&cur===sc.length-1&&el>=dur[cur])show(0)}
+pb.onclick=()=>setPlay(!playing);
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>show(cur+1);
+segs.onclick=e=>{const r=segs.getBoundingClientRect();show(Math.floor((e.clientX-r.left)/r.width*sc.length))};
+st.onclick=()=>{st.hidden=true;show(0);setPlay(true)};
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight')show(cur+1);else if(e.key==='ArrowLeft')show(cur-1);
+ else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();st.hidden=true;setPlay(!playing)}
+});
+show(0);requestAnimationFrame(t=>{last=t;tick(t)});
+}
+</script>
+</body>
+</html>
