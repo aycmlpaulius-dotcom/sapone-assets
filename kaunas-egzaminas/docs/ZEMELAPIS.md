@@ -10,8 +10,30 @@ Naršyklinis (Three.js, WebGL2) B kategorijos praktikos egzamino simuliatorius K
 | `game/assets/cars.glb` | mašinos, Blender |
 | `game/assets/props.glb` | šviesoforai, stulpai, medžiai, stotelės, Blender |
 | `game/assets/tex/` | tekstūros ir kelio ženklai |
+| `game/assets/car_rs6.glb` | Audi RS6, licencija: `LICENCIJOS.md` |
 | `game/assets/questions.json` | patikros klausimai |
 | `tools/` | skriptai, kurie viską sugeneruoja iš naujo |
+
+### Žaidimo kodas (`game/src/`)
+| Failas | Kas viduje |
+|---|---|
+| `main.js` | paleidimas, meniu, klausimai, paruošimas, valdymas, kamera, veidrodžiai, HUD, aptarimas |
+| `nav.js` | kelių grafas, posūkiai, juostos, šviesoforų fazės, aukščiai |
+| `physics.js` | automobilio fizika (padangos, pavaros, sankaba, stabdžiai, ESP) |
+| `exam.js` | trasos sudarymas, egzaminuotojo nurodymai, taisyklės, manevrai, rezultatas |
+| `traffic.js` | kitos mašinos ir pėstieji |
+| `world.js` | žemė, pastatai, medžiai, ženklai, dangus, oras |
+| `fx.js` | medžiagos: langų stiklas, šlapias kelias, rūkas, lapija |
+| `details.js` | durys, balkonai, lietvamzdžiai, tvoros, gyvatvorės, laidai, ratų vėžės |
+| `extras.js` | žolė, lopai, stovinčios mašinos, lietus, Regitros iškaba |
+| `audio.js`, `auto.js` | garsas ir balsas; bandomasis autopilotas |
+
+### Įrankiai (`tools/`)
+`bake_map.py` (žemėlapis), `build_cars.py`, `convert_rs6.py`, `build_props.py`, `build_signs.py`, `build_textures.py` (Blender ir tekstūros), `build.sh` (sudėjimas), `serve.mjs` (vietinis serveris), `test_*.mjs` (patikros).
+
+## Kas tikra, o kas ne
+Tikra: gatvės, jų pavadinimai, kryptys, pastatų kontūrai ir vietos, daug aukščių, reljefas, dalis stogų formų, perėjos ir šviesoforai.
+Spėta: fasadų spalvos ir medžiagos, durys, tvoros, juostų skaičius daugelyje gatvių, medžių rūšys.
 
 ## Koordinatės
 Metrai. glTF/Three ašys: x = rytai, y = aukštyn, z = pietūs. Objektų priekis žiūri į -Z.

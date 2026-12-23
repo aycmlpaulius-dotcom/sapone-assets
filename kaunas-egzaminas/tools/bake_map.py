@@ -489,13 +489,17 @@ for g,b in BG:
     elif c in('retail','supermarket','commercial','kiosk') and hh<9: st='retail'
     elif hh>=11 or c in('apartments','dormitory'):
         st=['panel','panel','brick_white','plaster_grey','plaster_yellow'][hs%5] if hh>=11 else ['brick_white','plaster_yellow','brick_red'][hs%3]
+    elif g.area<260 and (g.area>=170 or hh>=8): st=['plaster_yellow','brick_red','plaster_grey','brick_white'][hs%4]
     elif g.area<260: st=['wood','wood','plaster_yellow','brick_red','plaster_grey','brick_white'][hs%6]
     else: st=['plaster_grey','brick_white','brick_red','plaster_yellow'][hs%4]
     r=g.minimum_rotated_rectangle;recty=g.area/r.area if r.area else 0
     roof=1 if hh<10.5 and g.area<420 and recty>.62 and c not in('garages','garage','retail','kiosk') and st not in('retail','industrial') else 0
+    rs=b['roof_shape'];hip=rs in('hipped','pyramidal','half_hipped')
+    if rs=='flat': roof=0
+    elif rs and hh<14 and recty>.55: roof=1
     co=list(shapely.geometry.polygon.orient(g,1).exterior.coords)[:-1]
     rc=[round(v,1) for p in list(r.exterior.coords)[:4] for v in p] if roof else 0
-    bout.append([[round(v,2) for p in co for v in p],round(hh,1),st,rc,hs%1000, nm(b) if b['names'] else ''])
+    bout.append([[round(v,2) for p in co for v in p],round(hh,1),st,rc,hs%1000, nm(b) if b['names'] else '',2 if hip else 1])
 # ---------- ženklai, stulpai
 signs=[];lamps=[];poles=[]
 def sg(e,s,side,k,extra=1.1,left=False):

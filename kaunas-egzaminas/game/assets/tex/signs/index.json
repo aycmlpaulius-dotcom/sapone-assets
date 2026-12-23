@@ -1,0 +1,122 @@
+{
+ "give_way.png": {
+  "ket_number": "203",
+  "name_lt": "Duoti kelią"
+ },
+ "stop.png": {
+  "ket_number": "204",
+  "name_lt": "Stop"
+ },
+ "main_road.png": {
+  "ket_number": "201",
+  "name_lt": "Pagrindinis kelias"
+ },
+ "end_main_road.png": {
+  "ket_number": "202",
+  "name_lt": "Pagrindinio kelio pabaiga"
+ },
+ "no_entry.png": {
+  "ket_number": "301",
+  "name_lt": "Įvažiuoti draudžiama"
+ },
+ "limit_20.png": {
+  "ket_number": "329",
+  "name_lt": "Ribotas greitis (20 km/h)"
+ },
+ "limit_30.png": {
+  "ket_number": "329",
+  "name_lt": "Ribotas greitis (30 km/h)"
+ },
+ "limit_40.png": {
+  "ket_number": "329",
+  "name_lt": "Ribotas greitis (40 km/h)"
+ },
+ "limit_50.png": {
+  "ket_number": "329",
+  "name_lt": "Ribotas greitis (50 km/h)"
+ },
+ "limit_60.png": {
+  "ket_number": "329",
+  "name_lt": "Ribotas greitis (60 km/h)"
+ },
+ "limit_70.png": {
+  "ket_number": "329",
+  "name_lt": "Ribotas greitis (70 km/h)"
+ },
+ "limit_80.png": {
+  "ket_number": "329",
+  "name_lt": "Ribotas greitis (80 km/h)"
+ },
+ "limit_90.png": {
+  "ket_number": "329",
+  "name_lt": "Ribotas greitis (90 km/h)"
+ },
+ "no_overtaking.png": {
+  "ket_number": "325",
+  "name_lt": "Lenkti draudžiama"
+ },
+ "no_stopping.png": {
+  "ket_number": "332",
+  "name_lt": "Sustoti draudžiama"
+ },
+ "no_parking.png": {
+  "ket_number": "333",
+  "name_lt": "Stovėti draudžiama"
+ },
+ "dir_straight.png": {
+  "ket_number": "401",
+  "name_lt": "Važiuoti tiesiai"
+ },
+ "dir_right.png": {
+  "ket_number": "402",
+  "name_lt": "Važiuoti į dešinę"
+ },
+ "dir_left.png": {
+  "ket_number": "403",
+  "name_lt": "Važiuoti į kairę"
+ },
+ "keep_right.png": {
+  "ket_number": "407",
+  "name_lt": "Apvažiuoti kliūtį iš dešinės"
+ },
+ "roundabout.png": {
+  "ket_number": "410",
+  "name_lt": "Žiedinis eismas"
+ },
+ "one_way.png": {
+  "ket_number": "503",
+  "name_lt": "Vienpusis eismas"
+ },
+ "ped_crossing.png": {
+  "ket_number": "533",
+  "name_lt": "Pėsčiųjų perėja"
+ },
+ "ped_crossing_l.png": {
+  "ket_number": "534",
+  "name_lt": "Pėsčiųjų perėja"
+ },
+ "parking.png": {
+  "ket_number": "528",
+  "name_lt": "Stovėjimo vieta"
+ },
+ "bus_stop.png": {
+  "ket_number": "548",
+  "name_lt": "Stotelė"
+ },
+ "living_zone.png": {
+  "ket_number": "552",
+  "name_lt": "Gyvenamoji zona"
+ },
+ "zone_30.png": {
+  "ket_number": "542",
+  "name_lt": "Riboto greičio zona (30 km/h)"
+ },
+ "speed_bump.png": {
+  "ket_number": "120",
+  "name_lt": "Nelygus kelias"
+ },
+ "children.png": {
+  "ket_number": "105",
+  "name_lt": "Vaikai"
+ }
+}
