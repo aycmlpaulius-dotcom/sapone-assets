@@ -1,0 +1,282 @@
+[
+ {
+  "id": "oil_level",
+  "q": "Parodykite, kur tikrinsite alyvos lygį variklyje. Paaiškinkite, kaip tikrinsite, ar alyvos lygis variklyje yra pakankamas.",
+  "a": "Varikliui atvėsus, lygioje vietoje ištraukiu matuoklę: lygis tarp MIN ir MAX.",
+  "type": "show",
+  "target": "hood_oil",
+  "wrong": [
+   "Varikliui dirbant didelėmis apsukomis ištraukiu matuoklę: lygis turi būti virš MAX žymos.",
+   "Atsuku alyvos įpylimo dangtelį ir pilu alyvą, kol ji pasirodo kaklelio viršuje.",
+   "Pažiūriu į aušinimo skysčio bakelį: jei jis pilnas, alyvos taip pat pakanka."
+  ],
+  "wording": "quoted",
+  "a_full": "Automobilis lygioje vietoje, variklis išjungtas ir atvėsęs. Ištraukiu matuoklę, nuvalau, įkišu ir vėl ištraukiu: lygis turi būti tarp MIN ir MAX."
+ },
+ {
+  "id": "power_steering",
+  "q": "Paaiškinkite, kaip patikrinsite, ar veikia vairo stiprintuvas.",
+  "a": "Suku vairą prieš užvesdamas ir užvedęs: varikliui veikiant jis sukasi lengviau.",
+  "type": "explain",
+  "target": "steering",
+  "wrong": [
+   "Važiuodamas paleidžiu vairą: jei automobilis važiuoja tiesiai, stiprintuvas veikia.",
+   "Pasuku vairą išjungus variklį: jei jis sukasi sunkiai, stiprintuvas sugedęs.",
+   "Paspaudžiu garsinį signalą: jei jis skamba, stiprintuvas gauna maitinimą ir veikia."
+  ],
+  "wording": "reconstructed",
+  "a_full": "Pasuku vairą išjungus variklį, tada jį užvedu ir suku vėl: varikliui veikiant vairas turi suktis pastebimai lengviau."
+ },
+ {
+  "id": "coolant",
+  "q": "Parodykite, kur pilamas variklio aušinimo sistemos skystis. Paaiškinkite, kaip patikrinsite, ar aušinimo skysčio lygis yra pakankamas.",
+  "a": "Varikliui atvėsus žiūriu į išsiplėtimo bakelį: lygis turi būti tarp MIN ir MAX.",
+  "type": "show",
+  "target": "hood_coolant",
+  "wrong": [
+   "Iškart po važiavimo atsuku karštą bakelį ir pirštu patikrinu, ar skysčio yra iki viršaus.",
+   "Ištraukiu alyvos matuoklę: aušinimo skysčio lygis matomas ant tos pačios matuoklės.",
+   "Įjungiu stiklo plovimą: jei skystis purškiamas, aušinimo skysčio pakanka."
+  ],
+  "wording": "reconstructed",
+  "a_full": "Varikliui atvėsus parodau išsiplėtimo bakelį po variklio gaubtu: skysčio lygis turi būti tarp MIN ir MAX žymų."
+ },
+ {
+  "id": "parking_brake",
+  "q": "Paaiškinkite, kaip patikrinsite, ar veikia stovėjimo stabdys.",
+  "a": "Įjungiu stovėjimo stabdį ir švelniai bandau pajudėti: automobilis turi stovėti.",
+  "type": "explain",
+  "target": "parking_brake",
+  "wrong": [
+   "Įjungiu stovėjimo stabdį ir žiūriu, ar gale užsidega raudoni stabdžių žibintai.",
+   "Važiuodamas 50 km/h staigiai patraukiu stovėjimo stabdį ir žiūriu, ar ratai blokuojasi.",
+   "Paspaudžiu stabdžių pedalą: jei jis kietas, stovėjimo stabdys taip pat veikia."
+  ],
+  "wording": "quoted",
+  "a_full": "Įjungiu stovėjimo stabdį ir švelniai bandau pajudėti pirma pavara: automobilis turi priešintis ir likti vietoje."
+ },
+ {
+  "id": "washer_fluid",
+  "q": "Parodykite, kur yra langų plovimo skysčio talpa. Paaiškinkite, kaip patikrinsite, ar skysčio pakanka.",
+  "a": "Parodau bakelį su stiklo ir vandens čiurkšlių ženklu, lygį matau jo viduje.",
+  "type": "show",
+  "target": "hood_washer",
+  "wrong": [
+   "Parodau bakelį su apskritimo ir šauktuko ženklu, skysčio lygis turi būti tarp MIN ir MAX.",
+   "Parodau išsiplėtimo bakelį prie radiatoriaus, jame laikomas ir langų plovimo skystis.",
+   "Parodau geltoną matuoklę variklyje, ant jos matomas langų plovimo skysčio lygis."
+  ],
+  "wording": "reconstructed",
+  "a_full": "Po variklio gaubtu parodau bakelį su stiklo ir vandens čiurkšlių ženklu. Lygį matau per bakelio sienelę arba atidaręs dangtelį."
+ },
+ {
+  "id": "horn",
+  "q": "Parodykite, kaip patikrinsite, ar veikia garsinis signalas.",
+  "a": "Trumpai paspaudžiu ragelio ženklą ant vairo: turi pasigirsti garsas.",
+  "type": "show",
+  "target": "horn",
+  "wrong": [
+   "Paspaudžiu mygtuką su raudonu trikampiu: turi pasigirsti garsinis signalas.",
+   "Patraukiu posūkių svirtelę į save: turi pasigirsti garsinis signalas.",
+   "Atidarau dureles įjungus šviesas: jei pypsi, garsinis signalas veikia."
+  ],
+  "wording": "reconstructed",
+  "a_full": "Prireikus įjungiu degimą ir trumpai paspaudžiu ragelio ženklu pažymėtą vietą ant vairo: turi pasigirsti garsas."
+ },
+ {
+  "id": "brake_fluid",
+  "q": "Parodykite, kur yra stabdžių skysčio rezervuaras (talpa). Paaiškinkite, kaip tikrinsite, ar stabdžių skysčio lygis yra pakankamas, kad važiuotumėte saugiai.",
+  "a": "Parodau stabdžių skysčio bakelį po gaubtu: lygis turi būti tarp MIN ir MAX.",
+  "type": "show",
+  "target": "hood_brakefluid",
+  "wrong": [
+   "Parodau bakelį su stiklo valytuvo ženklu: jei jis pilnas, stabdžių skysčio pakanka.",
+   "Ištraukiu variklio alyvos matuoklę: stabdžių skysčio lygis turi siekti MAX žymą.",
+   "Parodau skysčio lašus prie rato: jei jų matyti, stabdžių sistema pilna."
+  ],
+  "wording": "quoted",
+  "a_full": "Po variklio gaubtu, vairuotojo pusėje, parodau stabdžių skysčio bakelį: lygis turi būti tarp MIN ir MAX žymų."
+ },
+ {
+  "id": "indicators",
+  "q": "Paaiškinkite, kaip patikrinsite, ar veikia posūkių signalai.",
+  "a": "Įjungiu kairį, paskui dešinį signalą ir išlipęs žiūriu, ar mirksi tos pusės žibintai.",
+  "type": "explain",
+  "target": "indicators",
+  "wrong": [
+   "Paspaudžiu stabdžių pedalą ir paprašau kito žmogaus pažiūrėti, ar gale užsidega raudonos šviesos.",
+   "Įjungiu tolimąsias šviesas: jei skyde dega mėlyna lemputė, posūkių signalai veikia.",
+   "Pasuku vairą iki galo į abi puses: posūkių signalai turi įsijungti patys."
+  ],
+  "wording": "reconstructed",
+  "a_full": "Įjungiu degimą ir kairį, paskui dešinį posūkio signalą. Išlipęs apžiūriu, ar mirksi tos pusės žibintai priekyje, šone ir gale."
+ },
+ {
+  "id": "brake_lights",
+  "q": "Pasakykite, kaip patikrinsite, ar veikia stabdžių šviesos signalai.",
+  "a": "Spaudžiu stabdžių pedalą, o kitas žmogus gale žiūri, ar dega visi stabdžių žibintai.",
+  "type": "explain",
+  "target": "brake_lights",
+  "wrong": [
+   "Patraukiu stovėjimo stabdį: skyde užsidegusi raudona lemputė rodo, kad stabdžių žibintai dega.",
+   "Įjungiu artimąsias šviesas ir apeinu automobilį: gale degančios šviesos ir yra stabdžių.",
+   "Įjungiu atbulinę pavarą: gale turi užsidegti baltos stabdžių šviesos."
+  ],
+  "wording": "quoted",
+  "a_full": "Spaudžiu stabdžių pedalą, o kitas žmogus žiūri, ar dega visi stabdžių žibintai. Jei esu vienas, žiūriu jų atspindį sienoje ar lange."
+ },
+ {
+  "id": "service_brake",
+  "q": "Paaiškinkite, kaip patikrinsite, ar veikia darbinis stabdys.",
+  "a": "Pedalas turi būti standus, o lėtai važiuojant ir stabdant automobilis tolygiai lėtėti.",
+  "type": "explain",
+  "target": "service_brake",
+  "wrong": [
+   "Paspaudžiu pedalą: jis turi lengvai nusileisti iki pat grindų ir ten likti.",
+   "Patraukiu stovėjimo stabdžio svirtį: jei automobilis stovi, darbinis stabdys veikia.",
+   "Įsibėgėju iki 90 km/h ir atleidžiu akceleratorių: automobilis turi sustoti pats."
+  ],
+  "wording": "reconstructed",
+  "a_full": "Paspaudžiu pedalą: jis turi būti standus ir nenusėsti iki grindų. Pajudėjęs lėtai stabdau ir žiūriu, ar automobilis tolygiai lėtėja."
+ },
+ {
+  "id": "lights_reflectors",
+  "q": "Parodykite, kaip tikrinsite, ar veikia žibintai, ar atšvaitai yra švarūs.",
+  "a": "Paeiliui įjungiu visas šviesas ir apeinu automobilį: viskas dega ir yra švaru.",
+  "type": "show",
+  "target": "lights_front",
+  "wrong": [
+   "Įjungiu avarinį signalą: jei jis mirksi, visi kiti žibintai taip pat veikia.",
+   "Įjungiu salono apšvietimą ir pažiūriu, ar prietaisų skyde nėra dulkių.",
+   "Pakanka pažiūrėti į šviesų jungiklį: jei jis nustatytas į AUTO, tikrinti nereikia."
+  ],
+  "wording": "quoted",
+  "a_full": "Paeiliui įjungiu gabaritines, artimąsias, tolimąsias ir rūko šviesas, apeinu automobilį, žiūriu, ar viskas dega, o žibintai ir atšvaitai švarūs."
+ },
+ {
+  "id": "tyre_pressure_where",
+  "q": "Pasakykite, kur nurodytas rekomenduojamas oro slėgis padangose.",
+  "a": "Gamintojo instrukcijoje arba lipduke ant durelių statramsčio ar bako dangtelio.",
+  "type": "explain",
+  "target": "tyre",
+  "wrong": [
+   "Ant padangos šono: ten užrašytas didžiausias slėgis ir yra rekomenduojamas.",
+   "Transporto priemonės registracijos liudijime, prie variklio galios duomenų.",
+   "Ant variklio alyvos matuoklės, šalia MIN ir MAX žymų."
+  ],
+  "wording": "reconstructed",
+  "a_full": "Gamintojo naudojimo instrukcijoje arba lipduke ant automobilio, dažniausiai ant durelių statramsčio ar degalų bako dangtelio."
+ },
+ {
+  "id": "tyre_pressure_check",
+  "q": "Paaiškinkite, kaip tikrinsite, ar oro slėgio padangose pakanka, kad važiuotumėte saugiai.",
+  "a": "Šaltų padangų slėgį matuoju manometru ir lyginu su rekomenduojamu.",
+  "type": "explain",
+  "target": "tyre",
+  "wrong": [
+   "Paspaudžiu padangą koja: jei ji neįlinksta, slėgis tikrai yra tinkamas.",
+   "Slėgį matuoju tik iškart po ilgo greito važiavimo, kai padangos karščiausios.",
+   "Slankmačiu išmatuoju protektoriaus gylį: jis parodo, kiek padangoje oro."
+  ],
+  "wording": "quoted",
+  "a_full": "Padangoms esant šaltoms prie kiekvieno rato ventilio prijungiu manometrą ir rodmenį palyginu su gamintojo rekomenduojamu slėgiu."
+ },
+ {
+  "id": "tyre_tread",
+  "q": "Paaiškinkite, kaip patikrinsite, ar padangų protektoriaus rašto gylis yra pakankamas, kad važiuotumėte saugiai.",
+  "a": "Matuoju gylio matuokliu: vasarą turi būti bent 1,6 mm, žiemą bent 3 mm.",
+  "type": "explain",
+  "target": "tyre",
+  "wrong": [
+   "Prijungiu manometrą prie ventilio: vasarą turi būti bent 1,6 mm, žiemą bent 3 mm.",
+   "Pažiūriu iš tolo: pakanka, kad padanga būtų juoda ir nesubliuškusi.",
+   "Matuoju slankmačiu: vasarą pakanka 0,5 mm, žiemą pakanka 1 mm."
+  ],
+  "wording": "reconstructed",
+  "a_full": "Matuoju gylio matuokliu ar slankmačiu arba žiūriu į nusidėvėjimo žymas. Vasarą turi būti bent 1,6 mm, žiemą bent 3 mm."
+ },
+ {
+  "id": "tyre_condition",
+  "q": "Paaiškinkite, kaip patikrinsite, ar bendra padangų būklė tinkama saugiai važiuoti.",
+  "a": "Apžiūriu visas: dėvisi tolygiai, nėra įpjovimų, įtrūkimų ar išsipūtimų.",
+  "type": "explain",
+  "target": "tyre",
+  "wrong": [
+   "Apžiūriu tik priekines padangas, nes galinių būklė saugumui įtakos neturi.",
+   "Patikrinu, ar visos padangos to paties gamintojo: jei taip, būklė tinkama.",
+   "Nedidelis išsipūtimas šone leistinas, jei protektorius dar pakankamai gilus."
+  ],
+  "wording": "reconstructed",
+  "a_full": "Apžiūriu visas padangas: dėvėjimasis turi būti tolygus, neturi būti įpjovimų, įtrūkimų, išsipūtimų ar įstrigusių daiktų."
+ },
+ {
+  "id": "hazard",
+  "q": "Parodykite, kaip patikrinsite, ar veikia avarinis šviesos signalas.",
+  "a": "Paspaudžiu mygtuką su raudonu trikampiu: turi mirksėti visi posūkių signalai.",
+  "type": "show",
+  "target": "hazard",
+  "wrong": [
+   "Paspaudžiu mygtuką su raudonu trikampiu: turi mirksėti tik galiniai stabdžių žibintai.",
+   "Nuspaudžiu posūkių svirtelę žemyn: turi pradėti mirksėti visi keturi kampai.",
+   "Paspaudžiu rūko žibintų mygtuką: gale turi užsidegti ryški raudona šviesa."
+  ],
+  "wording": "reconstructed",
+  "a_full": "Paspaudžiu mygtuką su raudonu trikampiu ir išlipęs apeinu automobilį: turi mirksėti visi posūkių signalai."
+ },
+ {
+  "id": "abs",
+  "q": "Pasakykite, kaip nustatysite, ar nėra gedimo stabdžių antiblokavimo sistemoje (ABS).",
+  "a": "Įjungus degimą ABS lemputė užsidega, o užvedus variklį turi užgesti.",
+  "type": "explain",
+  "target": "dash",
+  "wrong": [
+   "Užvedu variklį: ABS lemputė turi degti nuolat, tai rodo, kad sistema veikia.",
+   "Paspaudžiu stabdį stovėdamas: jei pedalas nevibruoja, ABS sugedusi.",
+   "Atidarau variklio gaubtą ir patikrinu, ar ABS bakelyje pakanka skysčio."
+  ],
+  "wording": "quoted",
+  "a_full": "Įjungiu degimą: ABS lemputė turi užsidegti, o užvedus variklį užgesti. Jei ji lieka degti, sistemoje yra gedimas."
+ },
+ {
+  "id": "washer_system",
+  "q": "Parodykite, kaip patikrinsite, ar veikia priekinio ir galinio (jei yra) langų plovimo sistema.",
+  "a": "Valytuvų svirtele įjungiu plovimą: skystis purškia, o valytuvai nuvalo stiklą.",
+  "type": "show",
+  "target": "wipers",
+  "wrong": [
+   "Įjungiu priekinio stiklo apipūtimą didžiausiu greičiu: langas turi nusiplauti.",
+   "Rankomis pakeliu valytuvus nuo stiklo: jei jie pasikelia, plovimo sistema veikia.",
+   "Paspaudžiu galinio lango šildymo mygtuką: ant stiklo turi pasirodyti skystis."
+  ],
+  "wording": "reconstructed",
+  "a_full": "Įjungiu degimą ir valytuvų svirtele įjungiu priekinio, tada galinio lango plovimą: skystis turi purkšti, o valytuvai nuvalyti stiklą."
+ },
+ {
+  "id": "rear_demister",
+  "q": "Parodykite, kaip įjungiamas galinio lango šildymas.",
+  "a": "Paspaudžiu mygtuką su stačiakampio lango ir banguotų rodyklių ženklu.",
+  "type": "show",
+  "target": "demister",
+  "wrong": [
+   "Paspaudžiu mygtuką su išlenkto lango (vėduoklės formos) ir banguotų rodyklių ženklu.",
+   "Paspaudžiu mygtuką su snaigės ženklu ir nustatau žemiausią temperatūrą.",
+   "Paspaudžiu mygtuką su sėdynės ir banguotų linijų ženklu."
+  ],
+  "wording": "quoted",
+  "a_full": "Paspaudžiu mygtuką su stačiakampio lango ir trijų banguotų rodyklių ženklu: užsidega jo indikatorius."
+ },
+ {
+  "id": "steering_lock",
+  "q": "Parodykite arba pasakykite, kaip užrakinamas ir atrakinamas vairo užraktas.",
+  "a": "Ištraukiu raktelį ir suku vairą, kol užsirakina. Atrakinu sukdamas raktelį ir vairą.",
+  "type": "show",
+  "target": "steering",
+  "wrong": [
+   "Važiuodamas ištraukiu raktelį, vairas užsirakina. Atrakinu paspausdamas garsinį signalą.",
+   "Patraukiu stovėjimo stabdį, vairas užsirakina. Atrakinu atleisdamas stabdį.",
+   "Užrakinu vairo aukščio reguliavimo svirtele, atrakinu ją nuleisdamas žemyn."
+  ],
+  "wording": "quoted",
+  "a_full": "Išjungęs variklį ištraukiu raktelį ir suku vairą, kol užsirakina. Atrakindamas įkišu raktelį ir jį suku, kartu truputį judindamas vairą."
+ }
+]

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="lt"><head><meta charset="utf-8"><title>Kauno praktikos egzaminas</title>
+<meta name="claude:search" content="Naršyklinis B kategorijos praktikos egzamino simuliatorius tikrose Kauno gatvėse: Regitra, Raudondvario plentas, Vilijampolė. Vairuotojas atsako į tris patikros klausimus, klauso egzaminuotojo nurodymų, važiuoja iš salono vaizdo, o programa fiksuoja kritines ir nekritines klaidas. Driving test simulator game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--blue:#0a4da2;--ink:#0e1620;--line:#ffffff;--yel:#ffd21f;--red:#d3131b;--ok:#12834a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#0e1620;color:#fff;font:16px/1.45 Barlow,"DIN Alternate",Arial,sans-serif;overflow:hidden;height:100dvh}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+kbd{font:600 14px Barlow,Arial;border:1.5px solid currentColor;border-radius:4px;padding:0 6px;display:inline-block;min-width:26px;text-align:center}
+#load{position:fixed;inset:0;background:var(--blue);display:grid;place-content:center;gap:14px;padding:24px;width:100%}
+#load h1{font-size:46px;line-height:1.02;margin:0;font-weight:800}#load p{margin:0;font-size:18px}#load div{height:10px;border:2px solid #fff;border-radius:6px;overflow:hidden;width:min(440px,80vw)}#load i{display:block;height:100%;width:0;background:#fff;transition:width .2s}
+/* meniu: kelio rodyklės skydas */
+#menu{position:fixed;inset:0 auto 0 0;width:min(560px,100%);overflow-y:auto;padding:20px}
+.sign{background:var(--blue);border:4px solid #fff;border-radius:14px;box-shadow:0 0 0 4px var(--blue),0 18px 50px #0006;padding:20px 22px}
+.sign h1{font-size:40px;line-height:1;margin:0 0 4px;font-weight:800}.sign>p{margin:0 0 14px}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;padding:0;margin-bottom:6px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px}
+.row button{background:#083d82;border:2px solid #ffffff55;border-radius:8px;padding:8px 10px;text-align:left;min-height:44px}.row button b{display:block;font-weight:600;line-height:1.15}.row small{opacity:.85;font-size:13px}
+.row button[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
+.go{background:var(--yel);color:#111;border:0;border-radius:8px;font-weight:800;font-size:20px;padding:12px 22px;min-height:50px}.go:hover{background:#ffe066}
+.opt{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:14px}.opt label{display:flex;gap:8px;align-items:center;min-height:32px}.opt input[type=checkbox]{width:20px;height:20px;accent-color:var(--yel)}#paint{width:44px;height:32px;border:2px solid #fff;border-radius:6px;padding:0;background:none}
+.lnk{background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:6px 0;min-height:36px}
+#hist{list-style:none;padding:0;margin:14px 0 0;font-size:15px}#hist li{padding:5px 0;border-top:1px solid #ffffff40}#hist .ok b{color:#8ff0b6}#hist .no b{color:#ffd21f}
+.src{font-size:13px;opacity:.85;margin:10px 0 0!important}
+/* hud */
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px #000a}
+#top{position:absolute;top:18px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:min(720px,92vw)}
+#say{background:#0e1620d9;border-radius:10px;padding:11px 20px;font-size:21px;font-weight:600;text-align:center;line-height:1.25}#say:empty{display:none}#say.new{animation:s .35s}@keyframes s{from{transform:translateY(-10px);opacity:0}}
+#nxt{display:flex;align-items:center;gap:10px;background:var(--blue);border:3px solid #fff;border-radius:10px;padding:4px 16px 4px 8px;font-size:22px}#nxt svg{width:46px;height:46px}#nxt path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+#toasts{position:absolute;left:18px;top:18px;width:min(330px,60vw);display:grid;gap:8px}#toasts div{background:#fff;color:#16202a;border-radius:8px;padding:10px 14px;text-shadow:none;border-top:6px solid #f2a900;animation:s .3s}#toasts .crit{border-color:var(--red)}#toasts b{display:block}#toasts small,#toasts em{display:block;margin-top:4px;font-style:normal;font-size:14px;color:#43505c}
+#score{position:absolute;right:18px;top:18px;background:#0e1620b8;border-radius:10px;padding:8px 14px;font-weight:600;text-align:right}
+#dash{position:absolute;right:18px;bottom:16px;display:flex;align-items:center;gap:14px;background:#0e1620b8;border-radius:14px;padding:8px 18px}
+#spd{font-size:52px;font-weight:800;line-height:1;min-width:1.7em;text-align:right;font-variant-numeric:tabular-nums}#gr{font-size:30px;font-weight:700;min-width:1.1em;text-align:center}
+#lim{width:46px;height:46px;border-radius:50%;background:#fff;color:#111;border:6px solid var(--red);display:grid;place-items:center;font-weight:800;text-shadow:none}#lim.over{animation:o .5s infinite alternate}@keyframes o{to{transform:scale(1.18)}}
+#il,#ir{width:0;height:0;border:13px solid transparent;opacity:.25}#il{border-right:20px solid #fff;border-left:0}#ir{border-left:20px solid #fff;border-right:0}#il.on{border-right-color:#2be36a;opacity:1}#ir.on{border-left-color:#2be36a;opacity:1}
+#warn{position:absolute;right:18px;bottom:98px;display:flex;gap:8px}#warn span{background:var(--red);border-radius:6px;padding:4px 10px;font-weight:700;text-shadow:none}
+#mini{position:absolute;left:18px;bottom:16px;width:min(340px,42vw);border:3px solid #fff;border-radius:12px}
+#task{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);background:var(--yel);color:#111;font-weight:700;border-radius:8px;padding:8px 18px;text-shadow:none}
+#dlg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(860px,94vw);max-height:62dvh;overflow:auto;background:#fff;color:#16202a;border-radius:14px;padding:18px 24px 20px;box-shadow:0 14px 50px #0007}
+#dlg h2{font-size:23px;line-height:1.2;margin:0 0 12px}.who{margin:0 0 4px;font-weight:600;color:var(--blue)}
+.opts,.setup{display:grid;gap:8px}.opts button{text-align:left;padding:10px 14px;border:2px solid #c4ced6;background:#fff;border-radius:8px;min-height:44px}.opts button:hover:enabled{border-color:var(--blue);background:#eef4fb}.opts .good{border-color:var(--ok);background:#e2f5ea}.opts .wrong{border-color:var(--red);background:#fdeaea}.opts button:disabled{cursor:default;color:inherit}
+.why{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-top:12px}.why p{margin:0}.why .go{flex:none;font-size:17px}
+.setup{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}.setup button{border:2px solid #c4ced6;background:#fff;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.setup [aria-pressed=true]{border-color:var(--ok);background:#e2f5ea}.keys{margin:0 0 14px;font-size:15px}
+#pause{position:fixed;inset:0;background:#0e1620b0;display:grid;place-items:center;padding:16px}#pause .sign{width:min(620px,100%);max-height:94dvh;overflow:auto}#pause dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 16px}#pause dd{margin:0}.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.btns button:not(.go){background:none;border:2px solid currentColor;border-radius:8px;padding:10px 18px;font-weight:600}
+#end{position:fixed;inset:0;overflow:auto;background:#0e1620c4;padding:3vh 16px}.card{max-width:900px;margin:auto;background:#fff;color:#16202a;border-radius:14px;padding:22px 26px;border-top:14px solid var(--red)}.card.ok{border-color:var(--ok)}.card h1{font-size:44px;line-height:1.05;margin:0 0 14px;color:var(--red)}.card.ok h1{color:var(--ok)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.nums b{display:block;font-size:34px;line-height:1.1}#em{width:100%;border-radius:8px;display:block}.card ol{padding:0;list-style:none}.card li{padding:10px 0;border-bottom:1px solid #d7dee3;display:grid}.card li.crit b{color:var(--red)}.card small{font-size:15px;color:#43505c}
+#touch{display:none}@media(pointer:coarse){#touch{position:absolute;inset:auto 0 12px;display:flex;justify-content:space-between;padding:0 12px;pointer-events:auto;flex-wrap:wrap;gap:8px}#touch button{width:62px;height:62px;border-radius:50%;border:2px solid #fff;background:#0e1620a0;font-weight:700;touch-action:none}#dash{bottom:96px}}
+@media(max-width:700px){.why{flex-direction:column;align-items:stretch}#say{font-size:17px}.sign h1{font-size:32px}.nums b{font-size:24px}.card h1{font-size:32px}#spd{font-size:36px}#toasts{top:120px}#score{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<canvas id="c"></canvas>
+<section id="menu" hidden><div class="sign"><h1>Kauno praktikos egzaminas</h1><p>Tikros gatvės: Regitra, Raudondvario plentas, Vilijampolė.</p>
+<fieldset><legend>Važiavimas</legend><div class="row" id="g-mode"></div></fieldset>
+<fieldset><legend>Automobilis</legend><div class="row" id="g-car"></div><input type="file" id="file" accept=".glb" hidden></fieldset>
+<p id="fit" hidden><button class="lnk" data-a="rot">Apsukti mano modelį 180°</button></p>
+<fieldset><legend>Pavarų dėžė</legend><div class="row" id="g-gear"></div></fieldset>
+<fieldset><legend>Oras</legend><div class="row" id="g-wx"></div></fieldset>
+<fieldset><legend>Grafika</legend><div class="row" id="g-q"></div><p id="qnote" hidden style="margin:8px 0 0"><button class="lnk" data-a="reload">Perkrauti, kad įsigaliotų</button></p></fieldset>
+<div class="opt"><label><input type="checkbox" id="train">Mokymosi pagalba (rodyklės, patarimai)</label><label><input type="checkbox" id="voice">Balsas</label><label>Spalva <input type="color" id="paint" value="#e9ebec"></label></div>
+<div class="btns"><button class="go" data-a="start" id="go">Važiuojam</button><button data-a="wheel">Vairas ar pedalai</button><button data-a="full">Visas ekranas</button></div><p id="cal" hidden></p>
+<ul id="hist"></ul><p class="src">Žemėlapis © OpenStreetMap contributors (ODbL), Overture Maps, Microsoft. Mokomoji programa, ne oficialus Regitros produktas.</p></div></section>
+<section id="hud" hidden><div id="top"><div id="nxt" hidden><svg viewBox="0 0 64 64"><path/></svg><b></b></div><div id="say" aria-live="polite"></div></div><div id="toasts"></div>
+<div id="score"><span id="examonly">Kritinės <b id="cr">0</b>, nekritinės <b id="nc">0</b><br><span id="tm">0:00</span></span></div>
+<canvas id="mini" width="512" height="320" hidden></canvas><div id="task" hidden>Baigęs manevrą spausk Enter</div>
+<div id="warn"><span id="no">Variklis išjungtas</span><span id="nb">Diržas</span><span id="hb">Rankinis</span></div>
+<div id="dash"><i id="il"></i><span id="spdbox"><span id="spd">0</span></span><span id="gr">P</span><span id="lim">50</span><i id="ir"></i></div>
+<div id="touch"><button data-t="L">◀</button><button data-t="R">▶</button><button data-t="il">KP</button><button data-t="ir">DP</button><button data-t="d">D/R</button><button data-t="e">OK</button><button data-t="b">Stab.</button><button data-t="g">Gaz.</button></div></section>
+<section id="dlg" hidden></section>
+<section id="pause" hidden><div class="sign"><h1>Pauzė</h1><dl><dt><kbd>W</kbd> <kbd>S</kbd></dt><dd>gazas, stabdis</dd><dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>vairas</dd><dt><kbd>Q</kbd> <kbd>E</kbd></dt><dd>posūkio signalas kairėn, dešinėn</dd><dt><kbd>Z</kbd> <kbd>X</kbd> <kbd>T</kbd></dt><dd>pažiūrėti kairėn, dešinėn, atgal (arba tempk pele)</dd><dt><kbd>R</kbd> <kbd>F</kbd></dt><dd>pavara žemyn, aukštyn</dd><dt><kbd>Shift</kbd></dt><dd>sankaba</dd><dt><kbd>Tarpas</kbd></dt><dd>rankinis stabdis</dd><dt><kbd>I</kbd> <kbd>B</kbd> <kbd>L</kbd> <kbd>H</kbd></dt><dd>variklis, diržas, šviesos, avarinis</dd><dt><kbd>V</kbd> <kbd>N</kbd> <kbd>G</kbd></dt><dd>kamera, žemėlapis, garsinis signalas</dd></dl><p class="btns"><button class="go" data-a="resume">Tęsti</button><button data-a="quit">Baigti egzaminą</button><button data-a="menu">Meniu</button></p></div></section>
+<section id="end" hidden></section>
+<section id="load"><h1>Kauno praktikos egzaminas</h1><p>Kraunama</p><div><i></i></div></section>
+<script type="module" src="app.js"></script></body></html>

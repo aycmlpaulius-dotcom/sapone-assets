@@ -1,0 +1,526 @@
+{
+ "duration_min": {
+  "total_min": 60,
+  "total_max": 90,
+  "road_min": 25,
+  "navigation_min": 10,
+  "navigation_max": 15,
+  "navigation_starts_after_min": 10
+ },
+ "structure": [
+  {
+   "step": "arrival",
+   "name": "Atvykimas",
+   "text": "Atvykstama į „Regitros“ padalinį paskirtu laiku ir laukiama egzaminuotojo.",
+   "confirmed": false
+  },
+  {
+   "step": "id",
+   "name": "Asmens tapatybė ir sutikimas",
+   "text": "Egzaminuotojas patikrina asmens dokumentą, trumpai paaiškina egzamino eigą, egzaminuojamasis duoda sutikimą.",
+   "confirmed": false
+  },
+  {
+   "step": "questions",
+   "name": "Patikrinimas prieš važiavimą",
+   "text": "Trys atsitiktinai parinkti klausimai apie automobilį (1 priedas). Už kiekvieną klausimą daugiausia viena nekritinė klaida, kritinės klaidos čia nežymimos.",
+   "confirmed": true
+  },
+  {
+   "step": "setup",
+   "name": "Pasirengimas važiuoti",
+   "text": "Susireguliuojama sėdynė, galvos atrama, vairas ir veidrodžiai, prisisegamas saugos diržas, susipažįstama su valdymo įtaisais, įjungiamos šviesos.",
+   "confirmed": true
+  },
+  {
+   "step": "driving",
+   "name": "Važiavimas eisme",
+   "text": "Ne trumpiau kaip 25 min. pagal egzaminuotojo nurodymus.",
+   "confirmed": true
+  },
+  {
+   "step": "manoeuvres",
+   "name": "Specialieji važiavimo manevrai",
+   "text": "Egzaminuotojo parinkti manevrai atliekami važiavimo metu tinkamose vietose.",
+   "confirmed": false
+  },
+  {
+   "step": "navigation",
+   "name": "Savarankiškas važiavimas",
+   "text": "10–15 min. pagal navigaciją, pradedama ne anksčiau kaip po 10 min. važiavimo keliu. Ne ten pasukus klaida už maršrutą nefiksuojama, jei nepažeistos taisyklės.",
+   "confirmed": true
+  },
+  {
+   "step": "debrief",
+   "name": "Aptarimas",
+   "text": "Grįžus sustojama, egzaminuotojas aptaria klaidas ir pasako rezultatą.",
+   "confirmed": true
+  }
+ ],
+ "pass_rule": {
+  "max_noncritical": 8,
+  "max_critical": 0,
+  "max_specific_repeat": 0,
+  "text": "Egzaminas išlaikytas, jei padarytos ne daugiau kaip 8 nekritinės klaidos ir nė vienos kritinės ar specifinės pasikartojančios klaidos. Nuo 9 nekritinių klaidų egzaminas neišlaikytas."
+ },
+ "critical": [
+  {
+   "id": "examiner_intervention",
+   "text": "Egzaminuotojas žodžiu ar fiziškai įsikiša, kad išvengtų eismo įvykio ar pavojingos situacijos.",
+   "confirmed": true,
+   "code": "BKK",
+   "source": "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos"
+  },
+  {
+   "id": "collision",
+   "text": "Eismo įvykis: susidūrimas su kitu objektu, taip pat užvažiavimas bent vienu ratu ant šaligatvio krašto (bortelio).",
+   "confirmed": true,
+   "code": "BKK",
+   "source": "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos"
+  },
+  {
+   "id": "dangerous_situation",
+   "text": "Sudaroma pavojinga situacija, dėl kurios kiti eismo dalyviai priversti imtis veiksmų susidūrimui išvengti.",
+   "confirmed": true,
+   "code": "BKK",
+   "source": "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos"
+  },
+  {
+   "id": "ignores_orders",
+   "text": "Nevykdomi policijos pareigūno (reguliuotojo) nurodymai.",
+   "confirmed": true,
+   "code": "BKK",
+   "source": "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos"
+  },
+  {
+   "id": "no_seatbelt",
+   "text": "Neprisegtas saugos diržas, kai jis būtinas (egzaminuotojas pirmiausia įspėja, pasitaisyti duodama 30 s).",
+   "confirmed": true,
+   "code": "KK",
+   "source": "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.463453"
+  },
+  {
+   "id": "speeding",
+   "text": "Leistinas greitis viršijamas daugiau kaip 10 km/h ir tai trunka 3 s ar ilgiau.",
+   "confirmed": true,
+   "code": "KK",
+   "source": "https://jonvaira.lt/regitros-praktinio-egzamino-klaidos/"
+  },
+  {
+   "id": "no_yield",
+   "text": "Neduodama kelio transporto priemonėms ar kitiems eismo dalyviams, turintiems pirmumą.",
+   "confirmed": true,
+   "code": "KK",
+   "source": "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos"
+  },
+  {
+   "id": "crosswalk_unchecked",
+   "text": "Per pėsčiųjų perėją važiuojama neįsitikinus, kad nėra pėsčiųjų, kuriuos reikia praleisti.",
+   "confirmed": true,
+   "code": "KK",
+   "source": "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos"
+  },
+  {
+   "id": "stop_on_crosswalk",
+   "text": "Įvažiuojama ir sustojama pėsčiųjų perėjoje, kai už jos yra kliūtis.",
+   "confirmed": true,
+   "code": "KK",
+   "source": "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos"
+  },
+  {
+   "id": "left_turn_not_clearing",
+   "text": "Sukant į kairę ir užsidegus geltonam ar raudonam signalui neišvažiuojama iš sankirtos, nors buvo saugus tarpas.",
+   "confirmed": true,
+   "code": "KK",
+   "source": "https://jonvaira.lt/regitros-praktinio-egzamino-klaidos/"
+  },
+  {
+   "id": "oncoming_lane",
+   "text": "Be reikalo važiuojama trečdaliu automobilio ar daugiau priešpriešinio eismo juostoje.",
+   "confirmed": true,
+   "code": "KK",
+   "source": "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos"
+  },
+  {
+   "id": "turn_into_oncoming",
+   "text": "Sukant trečdalis automobilio ar daugiau be reikalo išsikiša į priešpriešinio eismo juostą.",
+   "confirmed": true,
+   "code": "KK",
+   "source": "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos"
+  },
+  {
+   "id": "wrong_lane_turn",
+   "text": "Sukama arba apsisukama iš tam neskirtos eismo juostos.",
+   "confirmed": true,
+   "code": "KK",
+   "source": "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos"
+  },
+  {
+   "id": "stop_forbidden",
+   "text": "Sustojama ten, kur sustoti draudžiama.",
+   "confirmed": true,
+   "code": "KK",
+   "source": "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos"
+  },
+  {
+   "id": "signal_danger",
+   "text": "Posūkio signalas nerodomas ar rodomas netinkamai ir dėl to kyla pavojinga situacija.",
+   "confirmed": true,
+   "code": "KK",
+   "source": "https://www.ketbilietai.lt/en/how-exams-are-held-in-regitra/regitra-critical-and-non-critical-errors/"
+  },
+  {
+   "id": "reverse_no_look",
+   "text": "Važiuojant atbuline eiga neatsisukama pasižiūrėti, kas vyksta šalia ir už automobilio.",
+   "confirmed": true,
+   "code": "KK",
+   "source": "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos"
+  },
+  {
+   "id": "parallel_too_far",
+   "text": "Baigus lygiagretų statymą bent vienas arčiau krašto esantis ratas yra toliau kaip 80 cm nuo krašto.",
+   "confirmed": true,
+   "code": "KK",
+   "source": "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos"
+  },
+  {
+   "id": "bay_distance",
+   "text": "Pastačius statmenai ar įstrižai, iki greta esančio automobilio ar ženklinimo mažiau kaip 0,3 m arba daugiau kaip 1,5 m.",
+   "confirmed": true,
+   "code": "KK",
+   "source": "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos"
+  },
+  {
+   "id": "starter_running",
+   "text": "Antrą kartą bandoma užvesti jau veikiantį variklį.",
+   "confirmed": true,
+   "code": "KK",
+   "source": "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos"
+  },
+  {
+   "id": "red_light",
+   "text": "Važiuojama degant draudžiamam šviesoforo signalui.",
+   "confirmed": false
+  },
+  {
+   "id": "stop_sign",
+   "text": "Nesustojama prie ženklo „Stop“.",
+   "confirmed": false
+  },
+  {
+   "id": "no_entry",
+   "text": "Įvažiuojama ten, kur draudžia kelio ženklas.",
+   "confirmed": false
+  },
+  {
+   "id": "solid_line_opposite",
+   "text": "Kertama ištisinė linija, skirianti priešpriešinius srautus.",
+   "confirmed": false
+  }
+ ],
+ "noncritical": [
+  {
+   "id": "check_question",
+   "text": "Neatsakyta arba netinkamai atsakyta į patikrinimo prieš važiavimą klausimą.",
+   "confirmed": true,
+   "code": "NK",
+   "source": "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.463453"
+  },
+  {
+   "id": "belt_adjust",
+   "text": "Netinkamai sureguliuotas ar užsegtas saugos diržas (po egzaminuotojo įspėjimų).",
+   "confirmed": true,
+   "code": "NK",
+   "source": "https://www.ketbilietai.lt/en/how-exams-are-held-in-regitra/regitra-critical-and-non-critical-errors/"
+  },
+  {
+   "id": "no_signal",
+   "text": "Nerodomas posūkio signalas, kai to reikia pagal eismo situaciją.",
+   "confirmed": true,
+   "code": "NK",
+   "source": "https://www.ketbilietai.lt/en/how-exams-are-held-in-regitra/regitra-critical-and-non-critical-errors/"
+  },
+  {
+   "id": "stall",
+   "text": "Be reikalo užgesinamas variklis (netinkamai valdoma sankaba, netinkama pavara).",
+   "confirmed": true,
+   "code": "NK",
+   "source": "https://www.ketbilietai.lt/en/how-exams-are-held-in-regitra/regitra-critical-and-non-critical-errors/"
+  },
+  {
+   "id": "first_gear",
+   "text": "Pirma pavara nuvažiuojama daugiau nei du automobilio ilgiai, kai situacija to nereikalauja.",
+   "confirmed": true,
+   "code": "NK",
+   "source": "https://www.ketbilietai.lt/en/how-exams-are-held-in-regitra/regitra-critical-and-non-critical-errors/"
+  },
+  {
+   "id": "low_gear",
+   "text": "Tolygiai važiuojama 30 km/h ar greičiau žemesne nei trečia pavara, kai situacija to nereikalauja.",
+   "confirmed": true,
+   "code": "NK",
+   "source": "https://www.ketbilietai.lt/en/how-exams-are-held-in-regitra/regitra-critical-and-non-critical-errors/"
+  },
+  {
+   "id": "neutral",
+   "text": "Važiuojama įjungus neutralią pavarą 3 s ar ilgiau.",
+   "confirmed": true,
+   "code": "NK",
+   "source": "https://www.ketbilietai.lt/en/how-exams-are-held-in-regitra/regitra-critical-and-non-critical-errors/"
+  },
+  {
+   "id": "clutch",
+   "text": "Sankabos pedalas laikomas nuspaustas 3 s ar ilgiau arba artėjant prie posūkio ir juo važiuojant.",
+   "confirmed": true,
+   "code": "NK",
+   "source": "https://www.ketbilietai.lt/en/how-exams-are-held-in-regitra/regitra-critical-and-non-critical-errors/"
+  },
+  {
+   "id": "one_hand",
+   "text": "Be tinkamos priežasties viena ranka atitraukta nuo vairo.",
+   "confirmed": true,
+   "code": "NK",
+   "source": "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.463453"
+  },
+  {
+   "id": "rollback",
+   "text": "Įkalnėje automobilis parieda atgal, bet greitai sustabdomas.",
+   "confirmed": true,
+   "code": "NK",
+   "source": "https://www.ketbilietai.lt/en/how-exams-are-held-in-regitra/regitra-critical-and-non-critical-errors/"
+  },
+  {
+   "id": "reverse_mirrors_only",
+   "text": "Prieš pradedant važiuoti atbuline eiga žiūrima tik į veidrodžius.",
+   "confirmed": true,
+   "code": "NK",
+   "source": "https://www.ketbilietai.lt/en/how-exams-are-held-in-regitra/regitra-critical-and-non-critical-errors/"
+  },
+  {
+   "id": "solid_line_same_dir",
+   "text": "Vienos pusės ratais pervažiuojama ištisinė linija tarp tos pačios krypties juostų.",
+   "confirmed": true,
+   "code": "NK",
+   "source": "https://www.regitra.lt/naujienos/regitra-paprastina-vairavimo-egzaminu-vertinima/"
+  },
+  {
+   "id": "too_slow",
+   "text": "Kur leidžiama daugiau kaip 50 km/h, be priežasties važiuojama 20 km/h lėčiau už leistiną greitį ir per 30 s nepasitaisoma.",
+   "confirmed": true,
+   "code": "NK",
+   "source": "https://www.regitra.lt/naujienos/regitra-paprastina-vairavimo-egzaminu-vertinima/"
+  },
+  {
+   "id": "turn_position",
+   "text": "Prieš posūkį automobilis netinkamai išdėstytas savo eismo juostoje.",
+   "confirmed": true,
+   "code": "NK",
+   "source": "https://www.ketbilietai.lt/en/how-exams-are-held-in-regitra/regitra-critical-and-non-critical-errors/"
+  },
+  {
+   "id": "parallel_3m",
+   "text": "Lygiagrečiai statant nuvažiuojama daugiau kaip 3 m nuo priekyje stovinčio automobilio.",
+   "confirmed": true,
+   "code": "NK",
+   "source": "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos"
+  },
+  {
+   "id": "reverse_turn_1m",
+   "text": "Atbuline eiga sukant į dešinę nuvažiuojama daugiau kaip 1 m nuo dešiniojo krašto.",
+   "confirmed": true,
+   "code": "NK",
+   "source": "https://www.ketbilietai.lt/egzaminai-regitroje/b-b1-kategoriju-praktinio-egzamino-aiksteleje-tvarka-regitroje/"
+  },
+  {
+   "id": "mirrors",
+   "text": "Prieš keičiant juostą ar kryptį nepažiūrima į veidrodžius.",
+   "confirmed": false
+  },
+  {
+   "id": "distance",
+   "text": "Laikomasi per mažo atstumo iki priekyje važiuojančio automobilio.",
+   "confirmed": false
+  },
+  {
+   "id": "harsh_brake",
+   "text": "Be reikalo staigiai stabdoma.",
+   "confirmed": false
+  }
+ ],
+ "specific_repeat": {
+  "count": 6,
+  "text": "Šešios nekritinės klaidos atliekant tą patį vertinamą veiksmą (pvz., valdant sankabą ar renkantis pavarą) yra specifinė pasikartojanti klaida, ir egzaminas neišlaikomas.",
+  "applies_to_confirmed": [
+   "clutch",
+   "gear_choice"
+  ]
+ },
+ "manoeuvres": [
+  {
+   "id": "precise_stop",
+   "name": "Tikslus sustojimas",
+   "text": "Įsibėgėjama iki 30–40 km/h ir tiksliai sustojama nurodytoje vietoje."
+  },
+  {
+   "id": "reverse_turn_around",
+   "name": "Apsisukimas atbuline eiga",
+   "text": "Atbuline eiga įsukama į dešinėje esančią važiuojamąją dalį ir išvažiuojama į priešingą pusę. Nuo 2025-04-22 pakeitė atskirus apsisukimą ribotame plote ir važiavimą atbuline eiga su posūkiu.",
+   "max_reverse": 2,
+   "max_reverse_confirmed": false
+  },
+  {
+   "id": "parallel",
+   "name": "Statymas lygiagrečiai važiuojamosios dalies kraštui",
+   "text": "Atbulinė pavara įjungiama ne daugiau kaip vieną kartą, nenuvažiuojama toliau kaip 3 m nuo priekyje stovinčio automobilio, ratai ne toliau kaip 80 cm nuo krašto.",
+   "max_reverse": 1
+  },
+  {
+   "id": "bay",
+   "name": "Statymas statmenai arba įstrižai",
+   "text": "Siektinas atstumas iki greta esančių automobilių 0,5–1 m. Kritinė klaida, jei mažiau kaip 0,3 m arba daugiau kaip 1,5 m."
+  },
+  {
+   "id": "hill_start",
+   "name": "Pajudėjimas įkalnėje",
+   "text": "Sustojama ir pajudama įkalnėje neleidžiant automobiliui riedėti atgal.",
+   "confirmed": false
+  }
+ ],
+ "examiner_phrases": [
+  "Laba diena. Prašau parodyti asmens dokumentą.",
+  "Užduosiu tris klausimus apie automobilį.",
+  "Pasiruoškite važiuoti: susireguliuokite sėdynę ir veidrodžius, prisisekite saugos diržą.",
+  "Jei nurodymo neišgirdote ar nesupratote, paklauskite.",
+  "Kai būsite pasiruošę, galite pradėti važiuoti.",
+  "Važiuokite tiesiai.",
+  "Kitoje sankryžoje sukite į dešinę.",
+  "Kitoje sankryžoje sukite į kairę.",
+  "Šviesoforu reguliuojamoje sankryžoje važiuokite tiesiai.",
+  "Žiedinėje sankryžoje išvažiuokite antruoju išvažiavimu.",
+  "Persirikiuokite į kairiąją eismo juostą.",
+  "Persirikiuokite į dešiniąją eismo juostą.",
+  "Artimiausioje leistinoje vietoje sustokite dešinėje pusėje.",
+  "Pastatykite automobilį lygiagrečiai važiuojamosios dalies kraštui.",
+  "Pastatykite automobilį atbuline eiga į laisvą vietą.",
+  "Apsisukite atbuline eiga įsukdami į dešinę.",
+  "Įsibėgėkite iki 40 km/h ir sustokite nurodytoje vietoje.",
+  "Toliau važiuokite savarankiškai pagal navigaciją.",
+  "Savarankiško važiavimo užduotis baigta, toliau klausykite mano nurodymų.",
+  "Grįžtame į „Regitrą“.",
+  "Sustokite ir išjunkite variklį.",
+  "Aptarkime egzaminą.",
+  "Egzaminą išlaikėte.",
+  "Egzamino neišlaikėte."
+ ],
+ "official_document": {
+  "title": "Motorinės transporto priemonės valdymo įgūdžių ir gebėjimų vertinimo kriterijų bei metodų aprašas",
+  "order": "V-223, 2013-12-23",
+  "latest_amendment_found": "1V-48, 2025-03-21, įsigaliojo 2025-04-22",
+  "url": "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.463453"
+ },
+ "changes_2025": {
+  "adopted": true,
+  "effective": "2025-04-22",
+  "items": [
+   "Du B kategorijos manevrai sujungti į vieną.",
+   "Ištisinės linijos tarp tos pačios krypties juostų pervažiavimas vienos pusės ratais: nekritinė klaida vietoje kritinės.",
+   "Lėto važiavimo riba: 20 km/h vietoje 15 km/h, tik kur leidžiama daugiau kaip 50 km/h.",
+   "Dėl saugos priemonių (pvz., diržo) pirmiausia įspėjama, pasitaisyti duodama 30 s."
+  ]
+ },
+ "uncertain": [
+  {
+   "topic": "method",
+   "year": 2026,
+   "text": "All pages were read only through web-search summaries and quoted excerpts; direct fetching was blocked. The consolidated V-223 text in force today was not read in full."
+  },
+  {
+   "topic": "unconfirmed_errors",
+   "year": null,
+   "text": "Entries with confirmed:false (red light, STOP sign, no-entry sign, line dividing opposite directions, mirrors, distance, harsh braking) were not found in any excerpt. Their critical/non-critical class is an assumption from general traffic rules."
+  },
+  {
+   "topic": "error_wording_age",
+   "year": 2024,
+   "text": "Most error items come from driving-school copies: jonvaira.lt states its version applies from 2024-03-01; automokyklos.lt and ketbilietai.lt copies are undated and may be older. Not rechecked against the 2025-04-22 text."
+  },
+  {
+   "topic": "speeding",
+   "year": 2024,
+   "text": "Used: more than 10 km/h over for 3 s or longer (2024-03-01 version). Older versions: 8 km/h or 10 percent."
+  },
+  {
+   "topic": "too_slow_30s",
+   "year": 2025,
+   "text": "One press article applies the 30 s correction window to slow driving; Regitra's news item, as summarised, applies it to safety equipment. Both are modelled."
+  },
+  {
+   "topic": "seatbelt_warnings",
+   "year": 2025,
+   "text": "The order excerpt speaks of two examiner warnings before some control/equipment errors count; Regitra news speaks of one warning and 30 s."
+  },
+  {
+   "topic": "manoeuvre_limits",
+   "year": 2024,
+   "text": "Max 2 reverse engagements is for the old limited-space turn (an older text allowed 3 direction changes). Not confirmed for the merged 2025 manoeuvre. How many manoeuvres are given per exam was not found."
+  },
+  {
+   "topic": "hill_start",
+   "year": 2026,
+   "text": "A 2026 guide lists it as a manoeuvre; the criteria excerpts mention it only as a skill."
+  },
+  {
+   "topic": "nk_caps",
+   "year": 2025,
+   "text": "Order caps counted NK per action: 1 per pre-drive check, 6 per action listed in item 8, 3 per other action. So six-of-a-kind (SPK) can only arise for the item 8 actions; only clutch control and gear choice were seen named, in an older version."
+  },
+  {
+   "topic": "stop_after_critical",
+   "year": 2026,
+   "text": "Sources differ on whether the drive ends right after a critical error. Several say the route is usually completed unless driving is clearly dangerous."
+  },
+  {
+   "topic": "duration",
+   "year": 2026,
+   "text": "60-90 min total and 25 min on road is given by several guides; one also says 45-50 min is typical."
+  },
+  {
+   "topic": "changes_2026",
+   "year": 2026,
+   "text": "No 2026 amendment of B category scoring was found in official sources. Reidasofficial.lt (2026) presents the merged manoeuvre as a 2026 change, but it dates from 2025-04-22."
+  },
+  {
+   "topic": "structure_order",
+   "year": null,
+   "text": "ID check and arrival were not described in the sources found. Navigation comes roughly mid-exam and manoeuvres are mixed into driving, so do not treat the order as strict."
+  },
+  {
+   "topic": "examiner_phrases",
+   "year": null,
+   "text": "Written for the game. No transcript of real examiner commands was found."
+  },
+  {
+   "topic": "questions",
+   "year": 2026,
+   "text": "20 topics match the numbering seen on eket.lt, but no source returned the whole list in one piece. Items with wording:reconstructed are rebuilt from topic descriptions or the English version, not quoted. Splitting tyre pressure into two questions is inferred. An older Annex 1 also had steering free play and instrument readings for B."
+  }
+ ],
+ "sources": [
+  "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.463453",
+  "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/16c91c1208ef11f0a1c6f244a8c21f99",
+  "https://regitra.lt/lt/paslaugos/egzaminai/praktiniai-patarimai-ruosiantis-egzaminams/patikrinimo-pries-vaziavima-klausimai/b1-b-kategorija",
+  "https://www.regitra.lt/en/services/examination/practical-test/",
+  "https://www.regitra.lt/naujienos/regitra-paprastina-vairavimo-egzaminu-vertinima/",
+  "https://www.lrt.lt/naujienos/eismas/7/2520188/regitroje-keiciamas-vairavimo-egzaminu-vertinimas",
+  "https://jonvaira.lt/regitros-praktinio-egzamino-klaidos/",
+  "https://www.automokyklos.lt/praktikos-egzaminas/kritines-klaidos",
+  "https://www.ketbilietai.lt/en/how-exams-are-held-in-regitra/regitra-critical-and-non-critical-errors/",
+  "https://www.automokyklos.lt/praktikos-egzaminas/bendrosios-kritines-klaidos",
+  "https://www.ketbilietai.lt/egzaminai-regitroje/b-b1-kategoriju-praktinio-egzamino-aiksteleje-tvarka-regitroje/",
+  "https://eket.lt/en/20-questions-before-regitra/",
+  "https://vairavimotestai.lt/regitros-klausimai",
+  "https://www.vairuoti.lt/regitros-praktikos-egzamino-klausimai/",
+  "https://mokuvairuoti.lt/regitros-praktikos-egzaminas",
+  "https://www.steerclear.io/lt/guide/praktinis-vairavimo-egzaminas"
+ ]
+}
