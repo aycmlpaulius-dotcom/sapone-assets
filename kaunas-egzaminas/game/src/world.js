@@ -140,6 +140,7 @@ export function setWeather(n) {
 }
 export function followSun(x, y, z, a) { const f = lib.q.shR * .6, r = lib.q.shR * 2 / lib.q.sh, X = Math.round((x + Math.cos(a) * f) / (r * 8)) * r * 8, Z = Math.round((z + Math.sin(a) * f) / (r * 8)) * r * 8; sun.target.position.set(X, y, Z); sun.position.set(X, y, Z).addScaledVector(sunDir, 300); sky.position.set(x, 0, z); sky.material.uniforms.time.value = U.time.value; }
 export async function loadAssets(prog) {
+  if (!/^(localhost|127\.)/.test(location.hostname)) try { window.createImageBitmap = undefined; } catch { }
   const L = new GLTFLoader(), js = async u => (await fetch(u)).json(), g = (u, a, b, n) => new Promise((ok, no) => L.load(u, r => ok(r.scene), p => prog(n, a), no)); prog('Kauno žemėlapis', .02);
   const [m, q, r, s, c, p] = await Promise.all([js('assets/map.json'), js('assets/questions.json'), js('assets/rules.json'), js('assets/tex/signs/index.json').catch(() => ({})), g('assets/cars.glb', .12, .2, 'Automobiliai'), g('assets/props.glb', .2, .25, 'Gatvės detalės')]); Object.assign(lib, { map: m, questions: q, rules: r, cars: c, props: p, signs: {} }); for (const f in s) lib.signs[f.replace('.png', '')] = f.includes('.') ? f : f + '.png';
 }

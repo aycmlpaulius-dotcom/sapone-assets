@@ -2186,7 +2186,7 @@ def build(id, level='full'):
 def export_nodes(c, parent=None):
     """Blender objects for one full model"""
     top = empty(c.id)
-    e = (.0004, .006) if c.id in HERO else (.0015, .007)
+    e = (.0004, .006) if c.id in HERO else ((.0018 if c.id == "suv" else .0015), .007)
     for m in [m for m in c.bins['interior'].d if m not in COLOURED]:      # keep one vertex-coloured primitive in the cabin node
         c.bins['body'].d.setdefault(m, []).extend(c.bins['interior'].d.pop(m))
     for k in ('body', 'interior'):
